@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 817,
+      "date": "2026-11-29T06:33:07.156Z",
+      "body": "Last day of vacation tomorrow. Also need to put up the Christmas lights. I've got a system, but it's still a big pain that I'm not looking forward to doing.",
+      "tags": [
+        "vacation",
+        "mood"
+      ],
+      "emojis": [
+        "🏡",
+        "😐"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 816,
       "date": "2026-11-24T17:34:25.834Z",
       "body": "Used Claude to help me figure out something on Magic Arena that has been bugging me for a long time, namely that the Foundations set filter includes a bunch of additional craftable cards on Arena. Turns out there's a `?booster` option that only shows cards that appear in set booster packs.",
