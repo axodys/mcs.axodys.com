@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 820,
+      "date": "2026-12-04T05:27:56.984Z",
+      "body": "I've got to take a moment to recognize Michael Caine who passed away yesterday. Such a tremendous actor. A Muppet Christmas Carol, and Dirty Rotten Scoundrels, immediately come to mind as a couple of comedic classics he was great in, but he was also such a perfect supporting addition in recent mainstream Nolan movies.",
+      "tags": [
+        "actor",
+        "obituary"
+      ],
+      "emojis": [
+        "🪦",
+        "🎭"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 819,
       "date": "2026-12-04T05:16:49.182Z",
       "body": "Lost my first couple of December posts to an expired Github token. Annoyed.",
