@@ -1,8 +1,23 @@
 {
   "posts": [
     {
+      "id": 823,
+      "date": "2026-12-04T16:33:15.424Z",
+      "body": "Okay, I was actually able to recover both of the posts that I accidentally trashed when my GitHub token expired. Definitely reminds me that I'd still like to try some new microblogging approaches (with Claude's help) again soon.",
+      "tags": [
+        "microcosm",
+        "meta"
+      ],
+      "emojis": [
+        "⚙️",
+        "🗓"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 822,
-      "date": "2026-12-04T16:24:30.000Z",
+      "date": "2026-12-02T16:56:00.000Z",
       "body": "The Historic Galvanic Blast Burn deck I found to do this week's Midweek Magic was so fun. Easy 4-0 and I just realized it's a fully Artisan deck with no rares or mythics. There's a 10 wins in Historic Ranked with an Artisan deck achievement that this will be perfect for.",
       "tags": [
         "mtga",
