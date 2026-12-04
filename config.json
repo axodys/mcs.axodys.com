@@ -1,7 +1,8 @@
 {
-  "title": "Journal",
-  "tagline": "",
-  "author": "",
+  "title": "Microcosm",
+  "tagline": "Small posts outside the silos",
+  "author": "Jason Gilman",
   "timezone": "America/Los_Angeles",
-  "siteUrl": ""
+  "siteUrl": "https://mcs.axodys.com",
+  "feedLimit": 100
 }
