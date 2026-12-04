@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 824,
+      "date": "2026-12-04T17:59:53.579Z",
+      "body": "Fun birthday gathering yesterday for our second oldest and newly teenage daughter. The raspberry lemon cake was delicious as well!",
+      "tags": [
+        "family",
+        "event"
+      ],
+      "emojis": [
+        "🎂",
+        "🥳"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 823,
       "date": "2026-12-04T16:33:15.424Z",
       "body": "Okay, I was actually able to recover both of the posts that I accidentally trashed when my GitHub token expired. Definitely reminds me that I'd still like to try some new microblogging approaches (with Claude's help) again soon.",
