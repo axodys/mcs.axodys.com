@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 828,
+      "date": "2026-12-09T16:01:02.822Z",
+      "body": "Still really enjoying the Vanilla Progression world I started this week. Didn't play as much as I would have liked yeseterday, but should be able to get to the Stone Age tonight without too much trouble.",
+      "tags": [
+        "minecraft",
+        "mood"
+      ],
+      "emojis": [
+        "⛏️",
+        "😄"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 827,
       "date": "2026-12-09T06:14:23.949Z",
       "body": "Saw that my daughter's old MacBook Pro was behind on Sequoia updates and carelessly just said go ahead and upgrade. Of course that installed Tahoe and broke everything since it was running via Open Core 2.x which doesn't support it. Four plus hours later I've almost got it fully functional again without losing any data. Thanks Apple. /s",
