@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 827,
+      "date": "2026-12-09T06:14:23.949Z",
+      "body": "Saw that my daughter's old MacBook Pro was behind on Sequoia updates and carelessly just said go ahead and upgrade. Of course that installed Tahoe and broke everything since it was running via Open Core 2.x which doesn't support it. Four plus hours later I've almost got it fully functional again without losing any data. Thanks Apple. /s",
+      "tags": [
+        "macos",
+        "config"
+      ],
+      "emojis": [
+        "🍏",
+        "⚙️"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 826,
       "date": "2026-12-08T17:59:58.499Z",
       "body": "Star Wars is coming to Universes Beyond next year just in time for the 50th anniversary. That's some pretty solid marketing synergy and product timing and it's just the first set of an ongoing collab.",
