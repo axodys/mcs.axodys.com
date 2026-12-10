@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 829,
+      "date": "2026-12-10T17:24:54.325Z",
+      "body": "Another task that Claude is great at assisting with is wrangling and analyzing console log files. Got a support ticket this morning that I never could have tackled in a timely or meaningful way on my own (and endpoint detective work is one of my favorite kinds of tasks).",
+      "tags": [
+        "ai",
+        "analysis"
+      ],
+      "emojis": [
+        "🤖",
+        "⚙️"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 828,
       "date": "2026-12-09T16:01:02.822Z",
       "body": "Still really enjoying the Vanilla Progression world I started this week. Didn't play as much as I would have liked yeseterday, but should be able to get to the Stone Age tonight without too much trouble.",
