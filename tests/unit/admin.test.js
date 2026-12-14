@@ -9,6 +9,7 @@ const {
   saveGHConfig,
   clearGHToken,
   clearAllLocalData,
+  getCloudinaryConfig,
   buildPost,
   applyPost,
   renderPostItem,
@@ -87,12 +88,14 @@ describe('loadState', () => {
     expect(config.author).toBe('');
   });
 
-  test('preserves cloudinary defaults when not stored', () => {
+  test('keeps cloudinary settings out of config, with empty defaults of their own', () => {
+    // cloudinary lives in its own localStorage keys so it is never committed
     const storage = makeStorage({
       journal_config: JSON.stringify({ title: 'Test' }),
     });
     const { config } = loadState(storage);
-    expect(config.cloudinary).toBeDefined();
+    expect(config).not.toHaveProperty('cloudinary');
+    expect(getCloudinaryConfig(storage)).toEqual({ cloudName: '', uploadPreset: '' });
   });
 });
 

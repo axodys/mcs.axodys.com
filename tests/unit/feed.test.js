@@ -141,22 +141,23 @@ describe('sortPostsByDate', () => {
 describe('getArchiveMonths', () => {
   const sorted = [POST_A, POST_B, POST_C]; // already newest-first
 
-  test('returns months only for posts beyond the recent limit', () => {
-    // limit=1: POST_B and POST_C are "older"
+  test('returns every month once posts exceed the recent limit', () => {
+    // limit=1: the recent post's month is listed too, not only the overflow
     const months = getArchiveMonths(sorted, 1);
+    expect(months).toHaveLength(3);
+    expect(months).toContain('2026/03');
     expect(months).toContain('2026/01');
     expect(months).toContain('2025/11');
-    expect(months).not.toContain('2026/03');
   });
 
   test('returns months sorted newest-first', () => {
-    const months = getArchiveMonths(sorted, 1);
-    expect(months[0]).toBe('2026/01');
-    expect(months[1]).toBe('2025/11');
+    const months = getArchiveMonths([POST_C, POST_A, POST_B], 1);
+    expect(months).toEqual(['2026/03', '2026/01', '2025/11']);
   });
 
   test('returns empty array when all posts are within the limit', () => {
     expect(getArchiveMonths(sorted, 10)).toEqual([]);
+    expect(getArchiveMonths(sorted, sorted.length)).toEqual([]);
   });
 
   test('deduplicates months when multiple posts share a month', () => {
