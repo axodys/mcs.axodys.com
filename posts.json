@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 833,
+      "date": "2026-12-14T16:26:19.701Z",
+      "body": "It’s pretty wild to realize how much limited screen real estate is being wasted by Microcosm’s mobile ui now that I’m actively thinking about it again.",
+      "tags": [
+        "meta",
+        "ui"
+      ],
+      "emojis": [
+        "🗓",
+        "⚙️"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 832,
       "date": "2026-12-14T15:55:04.904Z",
       "body": "Feeling motivated to tweak my Microcosm post interface this morning after yesterday's successful efforts with Claude. I've had a few small things that have been bugging me for a long time.",
