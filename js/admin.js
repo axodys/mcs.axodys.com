@@ -91,7 +91,7 @@
   // Build a post object from field values. Returns { id, date, body, tags, emojis, image, imageCaption }.
   function buildPost(fields, posts, config) {
     const tags = fields.tagsRaw
-      ? fields.tagsRaw.split(',').map(t => t.trim()).filter(Boolean)
+      ? fields.tagsRaw.toLowerCase().split(',').map(t => t.trim()).filter(Boolean)
       : [];
     const emojis = [fields.emoji1, fields.emoji2].filter(Boolean);
     const caption = fields.caption || null;

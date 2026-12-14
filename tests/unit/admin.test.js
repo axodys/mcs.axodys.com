@@ -199,6 +199,11 @@ describe('clearAllLocalData', () => {
 
 // ─── buildPost ────────────────────────────────────────────────────────────────
 describe('buildPost', () => {
+  test('lowercases tags', () => {
+    const fields = { body: 'x', tagsRaw: 'macOS, iOS, Life', caption: '', emoji1: '', emoji2: '', imageUrl: null, editingId: null, datetimeLocal: null };
+    expect(AdminModule.buildPost(fields, [], {}).tags).toEqual(['macos', 'ios', 'life']);
+  });
+
   test('builds a new post with an auto-incremented id', () => {
     const fields = {
       body: 'New post',

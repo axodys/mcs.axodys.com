@@ -432,7 +432,7 @@
         <div id="tag-panel" class="expandable">
           <div class="field-group">
             <span class="field-label">tags (comma separated)</span>
-            <input type="text" id="post-tags" placeholder="life, ideas, books">
+            <input type="text" id="post-tags" placeholder="life, ideas, books" autocapitalize="none" autocorrect="off" spellcheck="false">
           </div>
         </div>
 
@@ -784,6 +784,19 @@ function removeImage() {
   document.getElementById('image-file').value = '';
 }
 
+// Tags are always lowercase. Waits out IME composition, since rewriting the
+// value partway through can duplicate text on mobile keyboards.
+function lowercaseTags(e) {
+  const input = e.target;
+  const lower = input.value.toLowerCase();
+  if (e.isComposing || input.value === lower) return;
+  const { selectionStart, selectionEnd } = input;
+  input.value = lower;
+  input.setSelectionRange(selectionStart, selectionEnd);
+}
+['input', 'compositionend'].forEach(type =>
+  document.getElementById('post-tags').addEventListener(type, lowercaseTags));
+
 function resetCompose() {
   document.getElementById('post-body').value        = '';
   document.getElementById('post-tags').value        = '';
@@ -1031,7 +1044,7 @@ function editPost(id) {
 
   editingId = id;
   document.getElementById('post-body').value  = post.body;
-  document.getElementById('post-tags').value  = (post.tags || []).join(', ');
+  document.getElementById('post-tags').value  = (post.tags || []).join(', ').toLowerCase();
   const emojis = post.emojis || [];
   document.getElementById('emoji-1').value = emojis[0] || '';
   document.getElementById('emoji-2').value = emojis[1] || '';
