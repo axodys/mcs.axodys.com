@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 830,
+      "date": "2026-12-14T06:12:26.543Z",
+      "body": "The rendering workflow for this microblog crapped out on Github last week, but I put off dealing with it until tonight. I definitely should have asked Claude for help on resolving it sooner though because it only took a few minutes to sort out.",
+      "tags": [
+        "ai",
+        "config"
+      ],
+      "emojis": [
+        "🤖",
+        "⚙️"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 829,
       "date": "2026-12-10T17:24:54.325Z",
       "body": "Another task that Claude is great at assisting with is wrangling and analyzing console log files. Got a support ticket this morning that I never could have tackled in a timely or meaningful way on my own (and endpoint detective work is one of my favorite kinds of tasks).",
