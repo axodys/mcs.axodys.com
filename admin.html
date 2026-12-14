@@ -197,7 +197,11 @@
 
     .char-count { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
     .char-count.over { color: var(--danger); }
-    .compose-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .compose-actions, .compose-tools, .compose-submit { display: flex; gap: 0.5rem; align-items: center; }
+    .compose-actions { flex-wrap: wrap; justify-content: flex-end; }
+    .compose-actions.editing { flex-direction: column; align-items: flex-end; }
+    .compose-actions button { height: 2.1rem; padding: 0 0.6rem; }
+    .compose-actions .btn-square { width: 2.1rem; padding: 0; }
 
     .field-group { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
     .field-label { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
@@ -206,15 +210,13 @@
     .expandable.open { display: block; }
 
     /* Emoji field */
-    .emoji-row { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem; padding: 0 1rem 0.75rem; }
     .emoji-btn-wrap { position: relative; }
     .emoji-input {
-      width: 3.2rem !important; text-align: center; font-size: 1.3rem !important;
-      padding: 0.3rem 0.2rem !important; border-radius: 4px; line-height: 1.3;
+      display: block; width: 2.1rem !important; height: 2.1rem; text-align: center;
+      font-size: 1.1rem !important; padding: 0 !important; border-radius: 4px; line-height: 1.3;
       cursor: pointer; caret-color: transparent;
     }
     .emoji-input:focus { border-color: var(--accent); outline: none; }
-    .emoji-label { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
 
     /* Emoji picker panel — appended to body to escape overflow:hidden parents */
     .emoji-picker {
@@ -241,7 +243,7 @@
 
     /* Editable datetime row */
     .datetime-row {
-      display: none; padding: 0 1rem 0.75rem;
+      display: none; padding: 0.75rem 1rem; border-top: 1px solid var(--border);
       align-items: center; gap: 0.5rem; flex-wrap: wrap;
     }
     .datetime-row.visible { display: flex; }
@@ -342,6 +344,10 @@
 
     @media (max-width: 480px) {
       .compose-footer { flex-direction: column; align-items: flex-start; }
+      .compose-actions, .compose-tools, .compose-submit { gap: 0.4rem; }
+      .compose-actions { justify-content: flex-start; }
+      .compose-actions.editing { align-items: flex-start; }
+      .compose-actions button { padding: 0 0.35rem; }
       .post-item { grid-template-columns: 1fr; }
       .post-item-actions { justify-content: flex-start; }
       .nav-tab { padding: 0.6rem 0.7rem; font-size: 0.7rem; }
@@ -390,11 +396,21 @@
 
         <div class="compose-footer">
           <span class="char-count" id="char-count">0 chars</span>
-          <div class="compose-actions">
-            <button class="btn-ghost" onclick="togglePanel('image-panel')">📷</button>
-            <button class="btn-ghost" onclick="togglePanel('tag-panel')"># tag</button>
-            <button class="btn-secondary" id="cancel-btn" onclick="resetCompose()" style="display:none;">cancel</button>
-            <button class="btn-primary" id="publish-btn" onclick="publishPost()">publish</button>
+          <div class="compose-actions" id="compose-actions">
+            <div class="compose-tools">
+              <button class="btn-ghost btn-square" onclick="togglePanel('image-panel')">📷</button>
+              <button class="btn-ghost" onclick="togglePanel('tag-panel')"># tag</button>
+              <div class="emoji-btn-wrap">
+                <input type="text" id="emoji-1" class="emoji-input" placeholder="😊" maxlength="2" title="Emoji 1" readonly onfocus="openPicker(1)" autocomplete="off">
+              </div>
+              <div class="emoji-btn-wrap">
+                <input type="text" id="emoji-2" class="emoji-input" placeholder="" maxlength="2" title="Emoji 2" readonly onfocus="openPicker(2)" autocomplete="off">
+              </div>
+            </div>
+            <div class="compose-submit">
+              <button class="btn-secondary" id="cancel-btn" onclick="resetCompose()" style="display:none;">cancel</button>
+              <button class="btn-primary" id="publish-btn" onclick="publishPost()">publish</button>
+            </div>
           </div>
         </div>
 
@@ -417,17 +433,6 @@
           <div class="field-group">
             <span class="field-label">tags (comma separated)</span>
             <input type="text" id="post-tags" placeholder="life, ideas, books">
-          </div>
-        </div>
-
-        <!-- Emoji row -->
-        <div class="emoji-row">
-          <span class="emoji-label">mood</span>
-          <div class="emoji-btn-wrap">
-            <input type="text" id="emoji-1" class="emoji-input" placeholder="😊" maxlength="2" title="Emoji 1" readonly onfocus="openPicker(1)" autocomplete="off">
-          </div>
-          <div class="emoji-btn-wrap">
-            <input type="text" id="emoji-2" class="emoji-input" placeholder="" maxlength="2" title="Emoji 2" readonly onfocus="openPicker(2)" autocomplete="off">
           </div>
         </div>
 
@@ -799,6 +804,7 @@ function resetCompose() {
   document.getElementById('publish-btn').textContent = 'publish';
   document.getElementById('publish-btn').onclick = publishPost;
   document.getElementById('cancel-btn').style.display = 'none';
+  document.getElementById('compose-actions').classList.remove('editing');
 }
 
 // ─── Publish ──────────────────────────────────────────────────────────────────
@@ -1050,6 +1056,7 @@ function editPost(id) {
   document.getElementById('publish-btn').textContent = 'update';
   document.getElementById('publish-btn').onclick = publishPost;
   document.getElementById('cancel-btn').style.display = '';
+  document.getElementById('compose-actions').classList.add('editing');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   toast('editing post — make changes and click update');
 }
