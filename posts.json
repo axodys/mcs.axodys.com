@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 832,
+      "date": "2026-12-14T15:55:04.904Z",
+      "body": "Feeling motivated to tweak my Microcosm post interface this morning after yesterday's successful efforts with Claude. I've had a few small things that have been bugging me for a long time.",
+      "tags": [
+        "meta",
+        "ui"
+      ],
+      "emojis": [
+        "🗓",
+        "🤖"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 831,
       "date": "2026-12-14T06:45:32.130Z",
       "body": "Started Haikyu! S2 tonight and it immediately addressed my only real complaint about the otherwise brilliant first season (the complete dearth of female characters) by adding the timid but capable first year Hitoka Yachi as Kiyoko's team manager successor in training and Tanaka's college age sister, Saeko. Not going to lie, Hitoka is immediately more interesting and impactful than Kiyoko was all of last season, and simultaneously elevates her senpai manager by allowing her to take on a mentoring role.",
