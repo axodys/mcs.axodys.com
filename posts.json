@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 837,
+      "date": "2026-12-15T22:54:01.822Z",
+      "body": "Nice chill Finals Week at work so far (despite being unseasonably warm and windy). I'm working from home tomorrow as usual and then coming in Thursday for a department holiday brunch and White Elephant exchange before starting my two-week Christmas Break Friday. Should be awesome.",
+      "tags": [
+        "work",
+        "vacation"
+      ],
+      "emojis": [
+        "🌬️",
+        "🎄"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 836,
       "date": "2026-12-15T18:57:46.855Z",
       "body": "Kind of boggles my mind how heavy most Minecraft modpacks are. I'm genuinely curious to see if it's possible to create a lighter-weight pack that can still deliver a fun custom experience on lower-end Mac hardware.",
