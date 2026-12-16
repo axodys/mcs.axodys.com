@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 839,
+      "date": "2026-12-16T23:47:56.466Z",
+      "body": "My podcast listening numbers were definitely in decline in 2026. Feel like I should cut back on my current Overcast auto-downloads heading into the new year and find some new ones to listen to.",
+      "tags": [
+        "listening",
+        "goals"
+      ],
+      "emojis": [
+        "🎙",
+        "✂️"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 838,
       "date": "2026-12-16T19:03:24.593Z",
       "body": "New (to us) piano was delivered successfully and is a clear upgrade over the one it replaced. Relieved that everything came together so quickly on this one logistically.",
