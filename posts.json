@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 840,
+      "date": "2026-12-17T04:10:37.392Z",
+      "body": "Looking through my old microcosm posts and thinking about going back to clean up tagging. There are way too many singletons and a discussion with Claude earlier today gave me some good ideas on simplifying and refining my approach.",
+      "tags": [
+        "meta",
+        "ai"
+      ],
+      "emojis": [
+        "🗓",
+        "🤖"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 839,
       "date": "2026-12-16T23:47:56.466Z",
       "body": "My podcast listening numbers were definitely in decline in 2026. Feel like I should cut back on my current Overcast auto-downloads heading into the new year and find some new ones to listen to.",
