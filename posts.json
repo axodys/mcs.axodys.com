@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 841,
+      "date": "2026-12-17T04:59:22.357Z",
+      "body": "I've now added tag filtering for my post editing view (with Claude's help) so I can start cleaning up my tags and eliminating singletons.",
+      "tags": [
+        "meta",
+        "tasks"
+      ],
+      "emojis": [
+        "🗓",
+        "🤖"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 840,
       "date": "2026-12-17T04:10:37.392Z",
       "body": "Looking through my old microcosm posts and thinking about going back to clean up tagging. There are way too many singletons and a discussion with Claude earlier today gave me some good ideas on simplifying and refining my approach.",
