@@ -9858,7 +9858,8 @@
       "body": "Took me forever to sort out all the pip package dependency nonsense on my mac to get Chatterbox TTS running, but Google Gemini was a ton of help and it's finally working. It's not as fast as expected so I think it's running in CPU mode currently. Still very cool!",
       "tags": [
         "ai",
-        "audio"
+        "audio",
+        "tasks"
       ],
       "emojis": [
         "🤖",
