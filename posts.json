@@ -3125,11 +3125,11 @@
     },
     {
       "id": 629,
-      "date": "2026-06-01T19:21:46.226Z",
+      "date": "2026-06-01T19:21:00.000Z",
       "body": "It’s that time of the year when I need to learn how to renew a GitHub access token again.",
       "tags": [
-        "microcosm",
-        "chore"
+        "meta",
+        "tasks"
       ],
       "emojis": [
         "⚙️",
