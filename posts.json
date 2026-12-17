@@ -9842,7 +9842,8 @@
       "body": "Figured out that cropping out the silence on my voice sample made a big difference with accurate Chatterbox TSS audio generation. Still haven't got it working with the Applei Silicon GPU yet, but have a promising alternative GUI project with extensive macOS package installation documentation to try now.",
       "tags": [
         "ai",
-        "audio"
+        "audio",
+        "tasks"
       ],
       "emojis": [
         "🤖",
