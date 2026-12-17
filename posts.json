@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 843,
+      "date": "2026-12-17T18:48:00.405Z",
+      "body": "I've been diving into the Minecraft mod scene during the last few weeks, but as of today I've finally started looking at the vanilla plus and performance tweaking side of things. With the girls mostly running on lower-end intel MacBooks this is probably the logical starting point.",
+      "tags": [
+        "minecraft",
+        "research"
+      ],
+      "emojis": [
+        "⛏️",
+        "🔦"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 842,
       "date": "2026-12-17T17:00:09.603Z",
       "body": "As much as Dave Winer has bought into the benefits of developing with AI it's wild to me that he hasn't tasked Claude with solving Scripting News's SSL issues in the Google-driven ubiquitous https web era. I agree that it sucks to have to do this, but I refuse to believe the task is remotely as insurmountable as he makes it out to be, and the tools to fix this have never been better.",
