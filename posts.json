@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 844,
+      "date": "2026-12-17T19:44:16.420Z",
+      "body": "This year's work Christmas Party took the form of a delicious potluck brunch. Had my fill of fluffy biscuits with gravy, scrambled eggs, bacon, and a maple donut for dessert. I bet I'll be able to go back for a Christmas cookie or two this afternoon if I want as well.",
+      "tags": [
+        "work",
+        "food",
+        "mood"
+      ],
+      "emojis": [
+        "🎄",
+        "😋"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 843,
       "date": "2026-12-17T18:48:00.405Z",
       "body": "I've been diving into the Minecraft mod scene during the last few weeks, but as of today I've finally started looking at the vanilla plus and performance tweaking side of things. With the girls mostly running on lower-end intel MacBooks this is probably the logical starting point.",
