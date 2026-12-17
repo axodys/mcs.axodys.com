@@ -460,6 +460,12 @@
             <button class="btn-secondary" id="filter-year-btn" onclick="togglePostsFilter('year')" style="min-width:3rem;">2026</button>
             <div id="filter-year-popup" style="display:none; position:absolute; top:calc(100% + 4px); left:0; background:var(--surface); border:1px solid var(--border); border-radius:4px; box-shadow:0 4px 12px rgba(0,0,0,0.1); z-index:100; padding:0.4rem; flex-direction:column; gap:2px; min-width:4rem;"></div>
           </div>
+          <input type="text" id="filter-tag-input" placeholder="filter by tag…" oninput="setTagFilter()" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:9rem; font-family:var(--mono); font-size:0.8rem; padding:0.35rem 0.5rem; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:inherit;">
+          <select id="filter-tag-scope" onchange="setTagFilter()" title="Where to search for the tag" style="font-family:var(--mono); font-size:0.8rem; padding:0.35rem 0.4rem; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:inherit;">
+            <option value="month">this month</option>
+            <option value="year">this year</option>
+            <option value="all">all posts</option>
+          </select>
           <span class="section-title" style="margin-bottom:0;">posts <span id="post-count-filtered" style="font-size:0.7rem; color:var(--muted);"></span></span>
         </div>
         <div style="display:flex; align-items:center; gap:0.75rem;">
@@ -1013,18 +1019,30 @@ function setPostsFilter(type, value) {
   renderPostsList();
 }
 
+function setTagFilter() {
+  renderPostsList();
+}
+
 function renderPostsList() {
   const list = document.getElementById('posts-list');
   const sorted = [...posts].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const tagQuery = (document.getElementById('filter-tag-input')?.value || '')
+    .trim().replace(/^#/, '').toLowerCase();
+  const scope = document.getElementById('filter-tag-scope')?.value || 'month';
   const filtered = sorted.filter(p => {
     const { year, month } = postLocalDate(p.date);
+    if (tagQuery) {
+      if (scope !== 'all' && year !== filterYear) return false;
+      if (scope === 'month' && month !== filterMonth) return false;
+      return (p.tags || []).some(t => String(t).replace(/^#/, '').toLowerCase().includes(tagQuery));
+    }
     return year === filterYear && month === filterMonth;
   });
   const countEl = document.getElementById('post-count-filtered');
   if (countEl) countEl.textContent = `(${filtered.length}/${posts.length})`;
   list.innerHTML = filtered.length
     ? AdminModule.renderPostsList(filtered, config)
-    : '<div style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);padding:2rem 0;">no posts this month.</div>';
+    : `<div style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);padding:2rem 0;">${tagQuery ? 'no posts match that tag.' : 'no posts this month.'}</div>`;
 }
 
 function deletePost(id) {
