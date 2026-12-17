@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 842,
+      "date": "2026-12-17T17:00:09.603Z",
+      "body": "As much as Dave Winer has bought into the benefits of developing with AI it's wild to me that he hasn't tasked Claude with solving Scripting News's SSL issues in the Google-driven ubiquitous https web era. I agree that it sucks to have to do this, but I refuse to believe the task is remotely as insurmountable as he makes it out to be, and the tools to fix this have never been better.",
+      "tags": [
+        "fediverse",
+        "ai",
+        "mood"
+      ],
+      "emojis": [
+        "🌐",
+        "🙄"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 841,
       "date": "2026-12-17T04:59:22.357Z",
       "body": "I've now added tag filtering for my post editing view (with Claude's help) so I can start cleaning up my tags and eliminating singletons.",
