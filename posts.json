@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 847,
+      "date": "2026-12-18T16:41:08.687Z",
+      "body": "Really rainy overnight and looks like we're fully on track for a green Christmas next week, although there's a chance for some brief snow Monday or Tuesday. I'm not hung up on having a white Christmas, but very mixed feelings about what Spokane Decembers look like now compared to my teenage years.",
+      "tags": [
+        "weather",
+        "nostalgia",
+        "mood"
+      ],
+      "emojis": [
+        "🌧️",
+        "😐"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 846,
       "date": "2026-12-18T16:25:05.087Z",
       "body": "Marco Arment harnessed the power of agentic AI to evolve the LAME encoder into [FLAME](https://github.com/marcoarment/flame) for his free podcast encoding app, [Forecast](https://overcast.fm/forecast).\n\n>FLAME effectively matches LAME's 128k quality at 96k, and is extremely competitive even at 80k and 64k.\n\nSignificantly improving spoken word audio compression quality for the already ubiquitous mp3 format is a huge win for podcasting!",
