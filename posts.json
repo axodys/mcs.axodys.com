@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 846,
+      "date": "2026-12-18T16:25:05.087Z",
+      "body": "Marco Arment harnessed the power of agentic AI to evolve the LAME encoder into [FLAME](https://github.com/marcoarment/flame) for his free podcast encoding app, [Forecast](https://overcast.fm/forecast).\n\n>FLAME effectively matches LAME's 128k quality at 96k, and is extremely competitive even at 80k and 64k.\n\nSignificantly improving spoken word audio compression quality for the already ubiquitous mp3 format is a huge win for podcasting!",
+      "tags": [
+        "audio",
+        "apps"
+      ],
+      "emojis": [
+        "🎙",
+        "🤖"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 845,
       "date": "2026-12-18T00:50:29.237Z",
       "body": "Back home and remembered I can work on singletons again since I have easy access to my tag report again. So putting on some tunes and doing that for a bit.",
