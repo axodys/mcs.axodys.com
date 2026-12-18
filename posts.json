@@ -3321,11 +3321,12 @@
     },
     {
       "id": 620,
-      "date": "2026-05-28T19:26:51.299Z",
+      "date": "2026-05-28T19:26:00.000Z",
       "body": "Used 64GB M1 Max PowerBooks look like the current sweet spot for local Mac-based llm performance and affordability considering they can be had on eBay in the $1200-$1300 range.",
       "tags": [
-        "mac",
-        "ai"
+        "apple",
+        "ai",
+        "hardware"
       ],
       "emojis": [
         "🍏",
