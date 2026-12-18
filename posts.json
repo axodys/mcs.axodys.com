@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 845,
+      "date": "2026-12-18T00:50:29.237Z",
+      "body": "Back home and remembered I can work on singletons again since I have easy access to my tag report again. So putting on some tunes and doing that for a bit.",
+      "tags": [
+        "meta",
+        "tasks"
+      ],
+      "emojis": [
+        "🗓",
+        "💡"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 844,
       "date": "2026-12-17T19:44:16.420Z",
       "body": "This year's work Christmas Party took the form of a delicious potluck brunch. Had my fill of fluffy biscuits with gravy, scrambled eggs, bacon, and a maple donut for dessert. I bet I'll be able to go back for a Christmas cookie or two this afternoon if I want as well.",
