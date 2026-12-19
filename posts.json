@@ -721,7 +721,7 @@
       "date": "2026-11-10T21:05:08.727Z",
       "body": "I discovered that I was actually still logged into my Twitter account on my work Mac so I fixed two-factor authentication and hooked it up to Google Authenticator. Yesterday I noticed that I couldn't access Twitter at home because I know longer use the app and login required a two factor code.",
       "tags": [
-        "twitter",
+        "social",
         "security"
       ],
       "emojis": [
@@ -2338,7 +2338,7 @@
       "body": "It's pretty hilarious that despite Gruber repeatedly glazing ChatGPT for having a great Mac-native application, they supplanted it with an Electron-based monstrosity of their own this week, and I learned about it via his chagrined post.",
       "tags": [
         "ai",
-        "app",
+        "apps",
         "comedy"
       ],
       "emojis": [
@@ -5257,7 +5257,7 @@
       "body": "Not sure if I've forgotten how to use [Scryfall](https://scryfall.com) or if something's up with the site because simple set/card queries that I swear I've done in the past are just hanging this morning.",
       "tags": [
         "web",
-        "app",
+        "apps",
         "mood"
       ],
       "emojis": [
@@ -7268,7 +7268,7 @@
       "body": "[jottit.org](https://jottit.org) is a really simple editing tool that Simon Carstensen originally built with Aaron Swartz that Simon recently decided to fully resurrect as an open source project. Of particular note to me is that he's clearly using Claude as part of his development process.",
       "tags": [
         "web",
-        "app"
+        "apps"
       ],
       "emojis": [
         "🌐"
@@ -7380,7 +7380,7 @@
       "body": "Macbook Neo is the leaked name for the new entry-level MacBook from Apple. I think that's pretty good if it's true.",
       "tags": [
         "apple",
-        "rumor"
+        "rumors"
       ],
       "emojis": [
         "🍏"
@@ -8676,7 +8676,7 @@
       "body": "Just saw that Marked 3 has a much more palatable pricing structure at $3 a month now. I have yet to try the demo or anything, but the epub functionality had me pretty interested from the beginning and I'm huge fan of Brett Terpstra and his work.",
       "tags": [
         "macos",
-        "app"
+        "apps"
       ],
       "emojis": [
         "🍏",
@@ -9726,8 +9726,8 @@
       "date": "2025-11-24T17:36:00.000Z",
       "body": "Intrigued to take another look at Pocket Casts since it's owned by Automattic now and open source. I've been somewhat dissatisfied with Overcast for a while.",
       "tags": [
-        "podcast",
-        "app"
+        "listening",
+        "apps"
       ],
       "emojis": [
         "🎙"
@@ -10644,7 +10644,7 @@
       "body": "Inexplicably locked out of 750 Words this morning, and now I'm seriously annoyed with the way my three-day weekend has gone downhill since yesterday. Nothing like having your favorite private venting space denied when times are stressful.",
       "tags": [
         "web",
-        "app",
+        "apps",
         "mood"
       ],
       "emojis": [
@@ -11259,7 +11259,7 @@
       "tags": [
         "running",
         "chat",
-        "app"
+        "apps"
       ],
       "emojis": [
         "🏃",
@@ -11303,7 +11303,7 @@
       "body": "Continuing to really like Delta Chat for some family-specific chat stuff. The Tiny Moments webxdc app has just enough functionality and markdown support to provide a workable alternative to the Notabli app for capturing family quotes and the like.",
       "tags": [
         "chat",
-        "app"
+        "apps"
       ],
       "emojis": [
         "💬"
@@ -11316,7 +11316,7 @@
       "date": "2025-09-22T18:45:00.000Z",
       "body": "TIL: Grown women overcoming an exiscential crisis over liking and using teen male-targeted AXE products for themselves because they really like how these products smell is a thing.",
       "tags": [
-        "smell",
+        "til",
         "funny"
       ],
       "emojis": [
@@ -11416,7 +11416,7 @@
       "body": "Discovered secure and decentralized messaging app Delta Chat has built-in support for javascript based apps including Decker(!) so decided to set up an account for further exploration.",
       "tags": [
         "chat",
-        "app"
+        "apps"
       ],
       "emojis": [
         "💬"
@@ -12110,7 +12110,7 @@
       "body": "Marked 3 looks amazing, but $5 a month is too steep for me. I don't output stuff often enough to justify that on an ongoing basis.",
       "tags": [
         "markdown",
-        "app"
+        "apps"
       ],
       "emojis": [
         "📝"
