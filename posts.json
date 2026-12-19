@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 849,
+      "date": "2026-12-19T23:11:15.788Z",
+      "body": "Came up with some really nice post and tag editing refinements with Claude's help. I can now make multiple post changes or tag edits, and then commit them all in one fell swoop rather than doing it individually. Needless to say this is far more efficient and successfully executing these incremental ui improvments is so fun!",
+      "tags": [
+        "meta",
+        "ui",
+        "mood"
+      ],
+      "emojis": [
+        "🗓",
+        "😄"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 848,
       "date": "2026-12-19T22:51:14.582Z",
       "body": "Today's woeful result drove me to post \"This is the week that Solanke conclusively demonstrated why he has no future at Spurs.\" on Bluesky where I'm rarely active and it already has 6 likes.",
