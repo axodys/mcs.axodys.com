@@ -411,3 +411,97 @@ describe('buildTimezoneOptions', () => {
     expect(nyc.label).toBe('America/New York');
   });
 });
+
+// ─── Pending changes ──────────────────────────────────────────────────────────
+describe('pending queue', () => {
+  const { loadPending, savePending, queueUpsert, queueDelete, rebase, settlePending } = AdminModule;
+  const NEW = { ...POST_1, id: 3, date: '2026-04-01T12:00:00.000Z', body: 'newest' };
+
+  test('survives a round trip through storage', () => {
+    const storage = makeStorage();
+    expect(loadPending(storage)).toEqual({});
+    savePending(queueDelete({}, 1), storage);
+    expect(loadPending(storage)).toEqual({ 1: { type: 'delete' } });
+  });
+
+  test('reapplies edits and deletions over remote posts', () => {
+    let pending = queueUpsert({}, { ...POST_1, tags: ['new'] }, false);
+    pending = queueDelete(pending, 2);
+    const { posts } = rebase([POST_1, POST_2], pending);
+    expect(posts).toHaveLength(1);
+    expect(posts[0].tags).toEqual(['new']);
+  });
+
+  test('repeated edits to one post count as one change', () => {
+    let pending = queueUpsert({}, { ...POST_1, tags: ['a'] }, false);
+    pending = queueUpsert(pending, { ...POST_1, tags: ['b'] }, false);
+    expect(Object.keys(pending)).toHaveLength(1);
+  });
+
+  test('deleting an unpublished post just removes it from the queue', () => {
+    let pending = queueUpsert({}, NEW, true);
+    pending = queueUpsert(pending, { ...NEW, body: 'edited' }, false);
+    expect(queueDelete(pending, 3)).toEqual({});
+  });
+
+  test('gives a new post a free id when another device took its id', () => {
+    const other = { ...POST_2, id: 3 };
+    const { posts, idMap } = rebase([other, POST_1], queueUpsert({}, NEW, true));
+    expect(idMap).toEqual({ 3: 4 });
+    expect(posts.map(p => p.id)).toEqual([4, 3, 1]);
+  });
+
+  test('does not duplicate a new post that already reached GitHub', () => {
+    const { posts } = rebase([NEW, POST_1], queueUpsert({}, NEW, true));
+    expect(posts).toHaveLength(2);
+  });
+
+  test('settling keeps only what was queued during the publish', () => {
+    const sent = queueUpsert({}, { ...POST_1, tags: ['a'] }, false);
+    const current = queueDelete(sent, 2);
+    expect(settlePending(current, sent, {})).toEqual({ 2: { type: 'delete' } });
+  });
+
+  test('settling deletes a new post removed while it was being published', () => {
+    const sent = queueUpsert({}, NEW, true);
+    expect(settlePending({}, sent, {})).toEqual({ 3: { type: 'delete' } });
+  });
+});
+
+// ─── publishPending ───────────────────────────────────────────────────────────
+describe('publishPending', () => {
+  const GH = { username: 'u', repo: 'r', branch: 'main', token: 't' };
+  const file = (posts, sha) => ({
+    ok: true,
+    json: async () => ({ sha, content: Buffer.from(JSON.stringify({ posts })).toString('base64') }),
+  });
+  const fail = status => ({ ok: false, status, json: async () => ({ message: `failed ${status}` }) });
+  const written = call => JSON.parse(Buffer.from(JSON.parse(call[1].body).content, 'base64').toString()).posts;
+  const pending = AdminModule.queueDelete({}, 2);
+
+  test('commits the changes against the sha it read, bypassing the cache', async () => {
+    const fetchFn = jest.fn()
+      .mockResolvedValueOnce(file([POST_1, POST_2], 'abc'))
+      .mockResolvedValueOnce({ ok: true });
+    await AdminModule.publishPending(GH, pending, [], fetchFn);
+    expect(fetchFn.mock.calls[0][1].cache).toBe('no-store');
+    expect(JSON.parse(fetchFn.mock.calls[1][1].body).sha).toBe('abc');
+    expect(written(fetchFn.mock.calls[1]).map(p => p.id)).toEqual([1]);
+  });
+
+  test('re-reads and retries after a conflict', async () => {
+    const fetchFn = jest.fn()
+      .mockResolvedValueOnce(file([POST_1, POST_2], 'old'))
+      .mockResolvedValueOnce(fail(409))
+      .mockResolvedValueOnce(file([POST_1, POST_2], 'new'))
+      .mockResolvedValueOnce({ ok: true });
+    await AdminModule.publishPending(GH, pending, [], fetchFn);
+    expect(JSON.parse(fetchFn.mock.calls[3][1].body).sha).toBe('new');
+  });
+
+  test('writes nothing when GitHub cannot be read', async () => {
+    const fetchFn = jest.fn().mockResolvedValueOnce(fail(500));
+    await expect(AdminModule.publishPending(GH, pending, [POST_1], fetchFn)).rejects.toThrow('500');
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+});

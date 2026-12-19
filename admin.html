@@ -272,6 +272,22 @@
     .gh-banner.connected { background: var(--accent-light); color: var(--accent); display: flex; align-items: center; gap: 0.5rem; }
     .gh-banner.warning { background: var(--warning-bg); color: var(--warning); display: block; }
 
+    /* Pending changes */
+    .pending-bar {
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+      position: sticky; top: 0; z-index: 50; margin-bottom: 1rem; padding: 0.55rem 0.85rem;
+      background: var(--warning-bg); color: var(--warning); border-radius: 4px;
+      font-family: var(--mono); font-size: 0.75rem;
+    }
+    .pending-bar.visible { display: flex; }
+    .pending-bar-actions { display: flex; gap: 0.4rem; }
+    .pending-bar button { padding: 0.35rem 0.7rem; }
+    .pending-mark { color: var(--warning); }
+    .post-item-tags:empty { display: none; }
+    .tag-editor { display: flex; gap: 0.4rem; margin-top: 0.4rem; flex-wrap: wrap; }
+    .tag-editor input[type="text"] { flex: 1; min-width: 10rem; width: auto; padding: 0.35rem 0.5rem; }
+    .tag-editor button { padding: 0.35rem 0.7rem; }
+
     /* Posts list */
     .posts-list { display: flex; flex-direction: column; }
     .posts-filter-option {
@@ -378,6 +394,15 @@
       <button class="nav-tab" onclick="switchTab('settings', this)">settings</button>
     </div>
 
+    <div id="pending-bar" class="pending-bar">
+      <span id="pending-count"></span>
+      <div class="pending-bar-actions">
+        <button class="btn-ghost" id="discard-btn" onclick="discardPending()">discard</button>
+        <button class="btn-primary" id="publish-all-btn" onclick="pushToGitHub()">publish all</button>
+      </div>
+    </div>
+    <div id="publish-status" class="publish-status" style="margin-bottom:1rem;"></div>
+
     <!-- ── Compose Tab ── -->
     <div id="tab-compose" class="tab-content active">
 
@@ -443,8 +468,6 @@
         </div>
 
       </div><!-- /compose-card -->
-
-      <div id="publish-status" class="publish-status"></div>
 
     </div><!-- /tab-compose -->
 
@@ -605,6 +628,15 @@ applyTheme(savedTheme);
 // ─── App state ────────────────────────────────────────────────────────────────
 let posts = [], config = { ...AdminModule.DEFAULT_CONFIG };
 let currentImageData = null, currentImageFile = null, editingId = null;
+let publishing = false, publishAgain = false;
+
+// Replace local posts with GitHub's copy, keeping unpublished changes on top.
+function adoptRemotePosts(remotePosts) {
+  // While a publish is in flight the queue still holds what is being sent
+  const result = AdminModule.rebase(remotePosts, AdminModule.loadPending());
+  posts = result.posts;
+  if (!publishing) AdminModule.savePending(result.pending);
+}
 
 async function syncFromGitHub() {
   const gh = AdminModule.getGHConfig();
@@ -620,9 +652,10 @@ async function syncFromGitHub() {
       AdminModule.fetchPostsFromGitHub(gh),
       AdminModule.fetchConfigFromGitHub(gh),
     ]);
-    posts  = remotePosts;
+    adoptRemotePosts(remotePosts);
     config = remoteConfig;
     AdminModule.saveState(posts, config);
+    updatePendingBar();
     initPostsFilter();
     renderPostsList();
     fillConfigFields();
@@ -649,7 +682,7 @@ async function loadAndRender() {
         AdminModule.fetchPostsFromGitHub(gh),
         AdminModule.fetchConfigFromGitHub(gh),
       ]);
-      posts  = remotePosts;
+      adoptRemotePosts(remotePosts);
       config = remoteConfig;
       AdminModule.saveState(posts, config);
       showSyncStatus('success', '✓ synced with GitHub');
@@ -663,6 +696,7 @@ async function loadAndRender() {
   fillConfigFields();
   fillGHFields();
   updateGHBanner();
+  updatePendingBar();
 }
 
 // ─── Emoji Picker ────────────────────────────────────────────────────────────
@@ -821,6 +855,7 @@ function resetCompose() {
   removeImage();
   editingId = null;
   document.getElementById('publish-btn').textContent = 'publish';
+  document.getElementById('publish-btn').disabled = false;
   document.getElementById('publish-btn').onclick = publishPost;
   document.getElementById('cancel-btn').style.display = 'none';
   document.getElementById('compose-actions').classList.remove('editing');
@@ -857,14 +892,27 @@ async function publishPost() {
     datetimeLocal: editingId ? document.getElementById('post-datetime').value : null,
   };
 
-  const post = AdminModule.buildPost(fields, posts, config);
+  const isNew = !editingId;
+  const pending = AdminModule.loadPending();
+  // Ids of queued deletions stay reserved until they are published
+  const reserved = Object.keys(pending).map(id => ({ id: Number(id) }));
+  const post = AdminModule.buildPost(fields, isNew ? [...posts, ...reserved] : posts, config);
   posts = AdminModule.applyPost(post, posts);
 
   AdminModule.saveState(posts, config);
+  AdminModule.savePending(AdminModule.queueUpsert(pending, post, isNew));
   resetCompose();
   renderPostsList();
+  updatePendingBar();
   btn.disabled = false;
-  await pushToGitHub();
+
+  // New posts go out right away, along with anything queued. Edits wait.
+  if (isNew) {
+    await pushToGitHub();
+  } else {
+    switchTab('posts', document.querySelectorAll('.nav-tab')[1]);
+    toast('change queued — publish when ready');
+  }
 }
 
 async function pushToGitHub() {
@@ -873,45 +921,75 @@ async function pushToGitHub() {
     showPublishStatus('loading', 'saved locally — configure GitHub in Settings to publish automatically');
     return;
   }
+  if (publishing) { publishAgain = true; return; }
 
-  showPublishStatus('loading', 'verifying against GitHub…');
-  const btn = document.getElementById('publish-btn');
-  btn.disabled = true;
+  const sent = AdminModule.loadPending();
+  const count = Object.keys(sent).length;
+  if (!count) return;
 
-  // ── Safety check: never overwrite GitHub with fewer posts than it already has
-  try {
-    const remotePosts = await AdminModule.fetchPostsFromGitHub(gh);
-    if (remotePosts.length > posts.length) {
-      const diff = remotePosts.length - posts.length;
-      showPublishStatus('error',
-        `✗ blocked — GitHub has ${remotePosts.length} posts but local has ${posts.length} (${diff} missing). Reload the page to re-sync before publishing.`
-      );
-      btn.disabled = false;
-      return;
-    }
-  } catch (e) {
-    // If we can't reach GitHub to verify, warn but don't block
-    showPublishStatus('loading', `⚠ could not verify against GitHub (${e.message}) — proceeding anyway…`);
-    await new Promise(r => setTimeout(r, 2000));
-  }
-
+  publishing = true;
+  updatePendingBar();
   showPublishStatus('loading', 'pushing to GitHub…');
+  let published = false;
   try {
-    await AdminModule.commitFileToGitHub('posts.json', JSON.stringify({ posts }, null, 2), gh);
+    const result = await AdminModule.publishPending(gh, sent, posts);
+    published = true;
+    const remaining = AdminModule.settlePending(AdminModule.loadPending(), sent, result.idMap);
+    AdminModule.savePending(remaining);
+    posts = AdminModule.rebase(result.posts, remaining).posts;
+    AdminModule.saveState(posts, config);
+    renderPostsList();
+
     showPublishStatus('loading', 'triggering deployment…');
     try {
       await AdminModule.triggerWorkflowDispatch(gh);
-      showPublishStatus('success', '✓ published — deploying now (~30 seconds)');
+      showPublishStatus('success', `✓ published ${count} change${count === 1 ? '' : 's'} — deploying now (~30 seconds)`);
     } catch (e) {
       showPublishStatus('success', '✓ published — trigger deploy manually if archives don\'t appear');
     }
     toast('published to GitHub!');
   } catch (e) {
-    showPublishStatus('error', `✗ GitHub error: ${e.message}`);
-    toast('GitHub push failed — check Settings');
+    showPublishStatus('error', `✗ GitHub error: ${e.message} — your changes are still pending`);
+    toast('GitHub push failed — changes kept');
   } finally {
-    btn.disabled = false;
+    publishing = false;
+    updatePendingBar();
+    const again = publishAgain;
+    publishAgain = false;
+    if (again && published) pushToGitHub();
   }
+}
+
+function updatePendingBar() {
+  const count = Object.keys(AdminModule.loadPending()).length;
+  const configured = Utils.isGHConfigured(AdminModule.getGHConfig());
+  document.getElementById('pending-bar').classList.toggle('visible', count > 0);
+  document.getElementById('pending-count').textContent = `${count} pending change${count === 1 ? '' : 's'}`;
+  const publishBtn = document.getElementById('publish-all-btn');
+  publishBtn.disabled = publishing || !configured;
+  publishBtn.textContent = publishing ? 'publishing…' : 'publish all';
+  // Discarding means going back to GitHub's copy, so it needs GitHub
+  const discardBtn = document.getElementById('discard-btn');
+  discardBtn.disabled = publishing;
+  discardBtn.style.display = configured ? '' : 'none';
+}
+
+async function discardPending() {
+  if (!confirm('Discard all pending changes? Unpublished posts and edits will be lost.')) return;
+  let remotePosts;
+  try {
+    remotePosts = await AdminModule.fetchPostsFromGitHub(AdminModule.getGHConfig());
+  } catch (e) {
+    showPublishStatus('error', `✗ could not discard: ${e.message}`);
+    return;
+  }
+  AdminModule.savePending({});
+  posts = remotePosts;
+  AdminModule.saveState(posts, config);
+  resetCompose();
+  renderPostsList();
+  updatePendingBar();
+  toast('pending changes discarded');
 }
 
 function showPublishStatus(type, msg) {
@@ -1041,16 +1119,75 @@ function renderPostsList() {
   const countEl = document.getElementById('post-count-filtered');
   if (countEl) countEl.textContent = `(${filtered.length}/${posts.length})`;
   list.innerHTML = filtered.length
-    ? AdminModule.renderPostsList(filtered, config)
+    ? AdminModule.renderPostsList(filtered, config, AdminModule.loadPending())
     : `<div style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);padding:2rem 0;">${tagQuery ? 'no posts match that tag.' : 'no posts this month.'}</div>`;
 }
 
 function deletePost(id) {
-  if (!confirm('Delete this post? This cannot be undone.')) return;
+  if (!confirm('Delete this post? It stays on the site until you publish.')) return;
   posts = posts.filter(p => p.id !== id);
   AdminModule.saveState(posts, config);
+  AdminModule.savePending(AdminModule.queueDelete(AdminModule.loadPending(), id));
+  if (editingId === id) resetCompose();
   renderPostsList();
-  pushToGitHub();
+  updatePendingBar();
+}
+
+// ─── Inline tag editing ──────────────────────────────────────────────────────
+function editTags(id) {
+  const post = posts.find(p => p.id === id);
+  const item = document.querySelector(`.post-item[data-post-id="${id}"]`);
+  if (!post || !item) return;
+  const row = item.querySelector('.post-item-tags');
+  if (row.nextElementSibling?.classList.contains('tag-editor')) {
+    row.nextElementSibling.querySelector('input').focus();
+    return;
+  }
+
+  const editor = document.createElement('div');
+  editor.className = 'tag-editor';
+  editor.innerHTML = `
+    <input type="text" placeholder="life, ideas, books" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <button class="btn-primary">save</button>
+    <button class="btn-ghost">cancel</button>`;
+  const input = editor.querySelector('input');
+  input.value = (post.tags || []).join(', ');
+  const [saveBtn, cancelBtn] = editor.querySelectorAll('button');
+  const close = () => { editor.remove(); row.style.display = ''; };
+  saveBtn.onclick = () => saveTags(id, input.value);
+  cancelBtn.onclick = close;
+  input.onkeydown = e => {
+    if (e.key === 'Enter') saveTags(id, input.value);
+    if (e.key === 'Escape') close();
+  };
+
+  row.style.display = 'none';
+  row.after(editor);
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+}
+
+function saveTags(id, raw) {
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+  const tags = AdminModule.parseTags(raw);
+  const changed = tags.join(',') !== (post.tags || []).join(',');
+  if (changed) {
+    const updated = { ...post, tags };
+    posts = AdminModule.applyPost(updated, posts);
+    AdminModule.saveState(posts, config);
+    AdminModule.savePending(AdminModule.queueUpsert(AdminModule.loadPending(), updated, false));
+    // Keep the compose form from putting the old tags back
+    if (editingId === id) document.getElementById('post-tags').value = tags.join(', ');
+  }
+  // Redraw only this post, so other open tag editors keep what was typed
+  const item = document.querySelector(`.post-item[data-post-id="${id}"]`);
+  if (changed && item) {
+    item.outerHTML = AdminModule.renderPostItem(posts.find(p => p.id === id), config, true);
+  } else {
+    renderPostsList();
+  }
+  updatePendingBar();
 }
 
 function editPost(id) {
@@ -1084,12 +1221,12 @@ function editPost(id) {
   }
   if (post.tags?.length) document.getElementById('tag-panel').classList.add('open');
 
-  document.getElementById('publish-btn').textContent = 'update';
+  document.getElementById('publish-btn').textContent = 'queue update';
   document.getElementById('publish-btn').onclick = publishPost;
   document.getElementById('cancel-btn').style.display = '';
   document.getElementById('compose-actions').classList.add('editing');
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  toast('editing post — make changes and click update');
+  toast('editing post — make changes and click queue update');
 }
 
 // ─── Settings ─────────────────────────────────────────────────────────────────
@@ -1193,6 +1330,7 @@ async function testGitHubConnection() {
     result.style.color = 'var(--accent)';
     result.textContent = `✓ connected to ${data.full_name}`;
     updateGHBanner();
+    updatePendingBar();
     toast('GitHub connected!');
   } catch (e) {
     result.style.color = 'var(--danger)';
@@ -1204,6 +1342,7 @@ function clearGitHubToken() {
   AdminModule.clearGHToken();
   document.getElementById('gh-token').value = '';
   updateGHBanner();
+  updatePendingBar();
   toast('token cleared');
 }
 
