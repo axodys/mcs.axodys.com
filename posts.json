@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 851,
+      "date": "2026-12-20T23:52:36.131Z",
+      "body": "Snowy day today, but it's not really accumulating beyond a thin coating over everything. We're supposed to get more overnight so it'll be interesting to see if we actually get a significant amount by tomorrow morning.",
+      "tags": [
+        "weather",
+        "mood"
+      ],
+      "emojis": [
+        "❄️",
+        "🤔"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 850,
       "date": "2026-12-20T04:59:28.101Z",
       "body": "Haikyu!! S3E4 - The Halo Around the Moon 👍👍 Tsuki, you absolute legend! The character development on the two supporting first years is so peak on this show!",
