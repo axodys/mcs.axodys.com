@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 850,
+      "date": "2026-12-20T04:59:28.101Z",
+      "body": "Haikyu!! S3E4 - The Halo Around the Moon 👍👍 Tsuki, you absolute legend! The character development on the two supporting first years is so peak on this show!",
+      "tags": [
+        "anime",
+        "episode",
+        "review"
+      ],
+      "emojis": [
+        "📺"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 849,
       "date": "2026-12-19T23:11:15.788Z",
       "body": "Came up with some really nice post and tag editing refinements with Claude's help. I can now make multiple post changes or tag edits, and then commit them all in one fell swoop rather than doing it individually. Needless to say this is far more efficient and successfully executing these incremental ui improvments is so fun!",
