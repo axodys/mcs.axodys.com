@@ -1565,7 +1565,7 @@
       "body": "Finally put together a viable solution for cleaning up the breakages that happen on macOS when an AD user resets their password off computer.",
       "tags": [
         "macos",
-        "utility"
+        "utilities"
       ],
       "emojis": [
         "⚙️",
@@ -2414,7 +2414,7 @@
       "body": "I'm like Sol for its minimalism, but I've found its file/folder capabilities wanting so far. Unclear if I'm doing it wrong or what?",
       "tags": [
         "macos",
-        "utility",
+        "utilities",
         "mood"
       ],
       "emojis": [
@@ -2430,7 +2430,7 @@
       "body": "Spotlight losing my applications again has me thinking about open source macOS application launchers for the first time in ages. Going to give Sol a try first I think.",
       "tags": [
         "macos",
-        "utility"
+        "utilities"
       ],
       "emojis": [
         "🍏",
@@ -3002,7 +3002,7 @@
       "body": "Martin talked about his radical Neovim customization on the latest Linux Matters podcast. It’s hilarious, but it makes sense in that it’s the best option for setting up a modern IDE in the terminal and why I started messing with it myself.",
       "tags": [
         "cli",
-        "utility",
+        "utilities",
         "mood"
       ],
       "emojis": [
@@ -3106,8 +3106,7 @@
       "body": "Still thinking about my command line game today. I'm no master, but I've always preferred the `vim` editing approach. Think it's time to get a standard neovim configuration going so that I can use it everywhere.",
       "tags": [
         "cli",
-        "utility",
-        "nvim"
+        "utilities"
       ],
       "emojis": [
         "⚙️"
@@ -3134,7 +3133,7 @@
       "body": "My favorite thing about `yazi` is simply being able to shuffle all my files around quickly without messing around with a mouse (or trackball), but the in terminal previews are pretty baller!",
       "tags": [
         "cli",
-        "utility"
+        "utilities"
       ],
       "emojis": [
         "🔧",
@@ -3164,7 +3163,7 @@
       "body": "Wow! `yazi` is a pretty sweet terminal based file manager. I have no idea how to do anything besides moving around with the vi keybindings, but I'm excited to learn more. The in terminal graphical previews are awesome!",
       "tags": [
         "cli",
-        "utility"
+        "utilities"
       ],
       "emojis": [
         "🔧"
@@ -3514,7 +3513,7 @@
       "date": "2026-05-26T19:00:52.338Z",
       "body": "[Harper](https://writewithharper.com/) looks like a really cool cross-platform, developer-friendly, free, and open-source Grammarly alternative. I'm definitely trying it out this afternoon.",
       "tags": [
-        "utility",
+        "utilities",
         "link"
       ],
       "emojis": [
@@ -3853,7 +3852,7 @@
       "body": "The new Drafts.app release has Claude integration via MCP so excited to try that out. Having direct access to my goto text repository utility is super helpful.",
       "tags": [
         "ai",
-        "utility"
+        "utilities"
       ],
       "emojis": [
         "🤖",
@@ -4501,8 +4500,8 @@
       "body": "TIL: The open source [SANE (Scanner Access Now Easy) Project](http://sane-project.org) probably makes one of my old usb flatbed scanners usable again. Going to have to give this a try tonight.",
       "tags": [
         "til",
-        "link",
-        "driver"
+        "software",
+        "link"
       ],
       "emojis": [
         "⚙️"
@@ -8481,7 +8480,7 @@
       "body": "I haven't done any video editing in months, but [Lossless Cut](https://github.com/mifi/lossless-cut) is a tool that I should have been using all along. Looking forward to trying it out soon.",
       "tags": [
         "video",
-        "utility"
+        "utilities"
       ],
       "emojis": [
         "📹"
@@ -9382,7 +9381,7 @@
       "body": "Watched a couple of Bald and Bankrupts recent travel videos from when he went to Ukraine this year. His visits to eastern European countries and other former members of the USSR are generally, entertaining and informative, but these ground-level Ukraine ones are important.",
       "tags": [
         "travel",
-        "channel"
+        "youtube"
       ],
       "emojis": [
         "🇺🇦",
