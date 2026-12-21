@@ -444,8 +444,8 @@
       "date": "2026-12-04T16:33:15.424Z",
       "body": "Okay, I was actually able to recover both of the posts that I accidentally trashed when my GitHub token expired. Definitely reminds me that I'd still like to try some new microblogging approaches (with Claude's help) again soon.",
       "tags": [
-        "microcosm",
-        "meta"
+        "meta",
+        "repair"
       ],
       "emojis": [
         "⚙️",
@@ -460,7 +460,7 @@
       "body": "The Historic Galvanic Blast Burn deck I found to do this week's Midweek Magic was so fun. Easy 4-0 and I just realized it's a fully Artisan deck with no rares or mythics. There's a 10 wins in Historic Ranked with an Artisan deck achievement that this will be perfect for.",
       "tags": [
         "mtga",
-        "fun"
+        "mood"
       ],
       "emojis": [
         "🧙",
@@ -2137,7 +2137,7 @@
       "date": "2026-07-18T23:06:46.639Z",
       "body": "**FRA 4-6 ENG FT**  \nHighly entertaining game. Saka gets a hat trick and Bellingham slams the door shut on France with a solo breakaway in the waning moments of the game.",
       "tags": [
-        "wordlcup",
+        "worldcup",
         "result"
       ],
       "emojis": [
@@ -9201,7 +9201,7 @@
       "tags": [
         "holiday",
         "gaming",
-        "gift"
+        "gifts"
       ],
       "emojis": [
         "🎄"
@@ -10886,7 +10886,7 @@
       "date": "2025-10-12T20:23:00.000Z",
       "body": "Orbstack wouldn't run on my old intel mac mini so exploring Podman Desktop now instead.",
       "tags": [
-        "sysadin"
+        "sysadmin"
       ],
       "emojis": [
         "⚙️"
@@ -12341,7 +12341,7 @@
       "body": "Confirmed this morning there was no ice build up on the internal AC coils and AC is working fine for the moment. We've never cleaned the outside coils so I'm going to try to address that today.",
       "tags": [
         "weather",
-        "oood"
+        "mood"
       ],
       "emojis": [
         "🥵"
