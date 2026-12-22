@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 857,
+      "date": "2026-12-22T02:12:40.916Z",
+      "body": "Finally updated my emoji picker, but of course I can't take advantage of it until I publish one more post with the old interface.",
+      "tags": [
+        "meta",
+        "emoji"
+      ],
+      "emojis": [
+        "⚙️",
+        "🗓"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 856,
       "date": "2026-12-21T23:53:15.476Z",
       "body": "Not sure how I feel about Apple releasing a bunch of incremental updates a week after the previous ones. 27.3.1, 26.7.5, 15.8.5, and 14.8.10 are all out now. Surprised that Sonoma is still getting updates.",
