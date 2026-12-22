@@ -6790,7 +6790,7 @@
       "date": "2026-03-13T20:06:00.000Z",
       "body": "[The MacBook Neo](https://daringfireball.net/2026/03/the_macbook_neo) - John Gruber's review of the new Apple consumer laptop.\n\n>My three-device lifestyle for the last decade has been a MacBook Pro (anchored to a Studio Display at my desk at home, and in my briefcase when travelling); my iPhone; and an iPad Pro with a Magic Keyboard for use around the rest of the house. This last week testing the MacBook Neo, I haven’t touched my iPad once, and I haven’t once wished this Neo were an iPad. And there were many times when I was very happy that it was a Mac.\n\nThis is a killer observation to me. The only thing I regularly use my iPad Pro for is watching YouTube videos during my lunch. I could easily do the same and so much more with a cheaper MacBook Neo.",
       "tags": [
-        "laptop",
+        "hardware",
         "review",
         "link"
       ],
@@ -7559,7 +7559,7 @@
       "body": "The MacBook Neo looks sweet and the price point is great, but only 8GB of RAM bums me out.",
       "tags": [
         "apple",
-        "laptop"
+        "hardware"
       ],
       "emojis": [
         "🍏"
@@ -8814,7 +8814,7 @@
       "date": "2026-01-15T18:21:00.000Z",
       "body": "I wasn't enthused for Star Trek: Starfleet Academy when I first heard about it during Discovery, but I actually really enjoyed the first episode. The Holly Hunter-led cast has a great dynamic and a bunch of cool and unique characters.",
       "tags": [
-        "startrek",
+        "scifi",
         "series",
         "review"
       ],
@@ -8987,11 +8987,13 @@
       "date": "2026-01-12T04:24:00.000Z",
       "body": "Finally watched Miyazaki's *Whisper of the Heart* with the family and thoroughly enjoyed the not actually fantastical Japanese slice of life middle school romance.",
       "tags": [
+        "anime",
         "movie",
         "review"
       ],
       "emojis": [
-        "🍿"
+        "🍿",
+        "🐈"
       ],
       "image": null,
       "imageCaption": null
@@ -9187,6 +9189,7 @@
       "date": "2026-01-01T06:56:00.000Z",
       "body": "Completely satisfied with the ending of Stranger Things. I look forward to being able to watch it again with my younger daughters in a few more years.",
       "tags": [
+        "scifi",
         "series",
         "review"
       ],
@@ -9856,6 +9859,7 @@
       "date": "2025-11-28T20:41:00.000Z",
       "body": "**Stranger Things S5E3 - The Turnbow Trap 👍👍**  \nLove how this season is taking it up a notch with every episode.",
       "tags": [
+        "scifi",
         "episode",
         "review"
       ],
@@ -9870,6 +9874,7 @@
       "date": "2025-11-28T18:05:00.000Z",
       "body": "**Stranger Things S5E2 - The Vanishing of... 👍👍**  \nLiked this one even more than the first one as things ramp up and we get some new team-ups amongst the characters. Not loving Joyce and Hopper's respective efforts to sideline Will and El this season, even if it's completely well-meaning and solid parental characterization.",
       "tags": [
+        "scifi",
         "episode",
         "review"
       ],
@@ -9914,6 +9919,7 @@
       "date": "2025-11-27T03:44:00.000Z",
       "body": "**Stranger Things S5E1 - The Crawl 👍👍**  \nEpisode one is back with a bang with all the characters we've come to love over the last decade. Seriously bummed out for Dustin right now though.",
       "tags": [
+        "scifi",
         "episode",
         "review"
       ],
@@ -10332,6 +10338,7 @@
       "date": "2025-11-12T06:40:00.000Z",
       "body": "Impressive, the second episode of Pluribus addressed my previous complaint and continued to be pretty mind-blowing with the reveals. 800 million+ deaths to complete the takeover is pretty awful, and all the other unjoined humans being okay with the situation doesn't surprise me.",
       "tags": [
+        "scifi",
         "episode",
         "review"
       ],
@@ -10346,6 +10353,7 @@
       "date": "2025-11-12T05:04:00.000Z",
       "body": "Pluribus is absolutely wild. Just watched the first episode, and I'm completely intrigued to see where this story goes from here. My only complaint after watching episode one is that the group mind didn't deploy in more orderly fashion. The chaos was cinematic, but not in line with how orderly and systematic people that have joined the group mind appear to be.",
       "tags": [
+        "scifi",
         "episode",
         "review"
       ],
@@ -10443,6 +10451,7 @@
       "date": "2025-11-06T01:35:00.000Z",
       "body": "**Slow Horses S5E6 - Scars 👍👍**  \nGreat wrap to the season. Definitely enjoyed this one and some wild backstory reveals about Jackson Lamb. Despite hating every moment of his time in Slough House, I wonder if River eventually appreciates that he's been learning from a master all along.",
       "tags": [
+        "tv",
         "episode",
         "review"
       ],
@@ -10584,6 +10593,7 @@
       "date": "2025-10-31T01:41:00.000Z",
       "body": "**Chad Powers S1E6 - 6th Quarter 👍👍**  \nMoving end to the season with some epic scenes with Russ's dad and then Ricky. Seems pretty well set up for one more 6-episode season. Also, Steve Zahn remains a treasure.",
       "tags": [
+        "tv",
         "episode",
         "review"
       ],
@@ -10685,6 +10695,7 @@
       "date": "2025-10-27T02:30:00.000Z",
       "body": "**Slow Horses S5E5 - Circus 👍👍**  \nGood episode in terms of twists and turns, but I have very mixed feelings about the IT hacking elements (clearly way more was done than a single command). Appears that River's grandpa was still absolutely right despite his mental decline, and Tara is far more than she appeared to be.",
       "tags": [
+        "tv",
         "episode",
         "review"
       ],
@@ -10729,6 +10740,7 @@
       "date": "2025-10-23T05:45:00.000Z",
       "body": "**Chad Powers S1E5: Fifth Quarter 👍**  \nWhelp that was pretty painful all around.",
       "tags": [
+        "tv",
         "episode",
         "review"
       ],
