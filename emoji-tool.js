@@ -102,7 +102,8 @@ function runImport() {
   // - Emoji + skin tone modifier (U+1F3FB–1F3FF)
   // - ZWJ sequences (e.g. 🦸🏻‍♂️ = base + skintone + ZWJ + gender + VS16)
   // - Keycap sequences (digit + U+FE0F + U+20E3)
-  const emojiRe = /\p{Regional_Indicator}\p{Regional_Indicator}|\p{Emoji}(?:\uFE0F|\u20E3|\p{EMod})?(?:\u200D\p{Emoji}(?:\uFE0F|\u20E3|\p{EMod})?)*\uFE0F?/gu;
+  // - Tag sequences (subdivision flags, e.g. England: 🏴 + tag chars + U+E007F)
+  const emojiRe = /\p{Regional_Indicator}\p{Regional_Indicator}|\u{1F3F4}[\u{E0020}-\u{E007E}]+\u{E007F}|\p{Emoji}(?:\uFE0F|\u20E3|\p{EMod})?(?:\u200D\p{Emoji}(?:\uFE0F|\u20E3|\p{EMod})?)*\uFE0F?/gu;
 
   for (const line of lines) {
     const trimmed = line.trim();
