@@ -125,7 +125,8 @@
     .btn-icon:hover { color: var(--text); border-color: var(--muted); }
 
     /* ── Admin panel ── */
-    #admin-panel { padding-bottom: 4rem; }
+    /* At least a screen tall, so the header can always scroll out of view */
+    #admin-panel { padding-bottom: 4rem; min-height: 100vh; min-height: 100dvh; }
 
     .sticky-top { position: sticky; top: 0; z-index: 50; background: var(--bg); padding-top: 0.25rem; margin-bottom: 0.75rem; }
     .nav-tabs { display: flex; align-items: center; border-bottom: 1px solid var(--border); }
@@ -162,12 +163,13 @@
 
     .compose-body { padding: 1rem; }
 
-    #post-body { min-height: 130px; border: none; padding: 0; background: transparent; font-size: 1rem; }
+    /* 11.9em = 7 lines at 1.7 line height */
+    #post-body { min-height: 11.9em; border: none; padding: 0; background: transparent; font-size: 1rem; }
     #post-body:focus { border: none; outline: none; }
 
     /* Markdown preview */
     .md-preview {
-      min-height: 130px; font-family: var(--serif); font-size: 1rem;
+      min-height: 11.9rem; font-family: var(--serif); font-size: 1rem;
       line-height: 1.75; color: var(--text); display: none;
     }
     .md-preview p { margin-bottom: 0.65rem; }
