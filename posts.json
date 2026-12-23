@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 868,
+      "date": "2026-12-23T05:51:39.289Z",
+      "body": "I’ve got a couple of ideas for additional ui functionality:\n\n- quick post types that fill in tags, emoji, and starter text\n- current weather that starts a post with the current weather conditions",
+      "tags": [
+        "meta",
+        "ui",
+        "ideas"
+      ],
+      "emojis": [
+        "🗓",
+        "💡"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 867,
       "date": "2026-12-23T05:25:30.309Z",
       "body": "Loving the mobile ui tweaks I was able to have Claude implement. I’ve now got seven lines of text to work with before I need to scroll and life is good. The mobile app reload button hidden in settings also works now so no more waiting for the cached app files to catch up.",
