@@ -82,7 +82,7 @@
     }
 
     /* ── Shared inputs ── */
-    input[type="text"], input[type="url"], textarea {
+    input[type="text"], input[type="url"], input[type="password"], input[type="number"], textarea {
       width: 100%; padding: 0.65rem 0.85rem;
       border: 1px solid var(--border); border-radius: 4px;
       font-family: var(--mono); font-size: 0.8rem;
@@ -390,8 +390,10 @@
       .post-item { grid-template-columns: 1fr; }
       .post-item-actions { flex-direction: row; }
       .post-item-actions button { padding: 0.25rem 0.6rem; }
-      .container { padding: 0 0.6rem; }
+      .container { padding: 0 0.3rem; }
       .compose-body { padding: 0.75rem; }
+      .config-card { padding: 0.75rem; }
+      .info-note { padding: 0.55rem 0.6rem; }
       .nav-tab { padding: 0.6rem 0.7rem; font-size: 0.7rem; }
     }
   </style>
