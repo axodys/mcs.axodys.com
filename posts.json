@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 865,
+      "date": "2026-12-23T03:18:51.805Z",
+      "body": "Just committed some significant ui tweaks for the `admin.html` page. Excited to check them out because there was a lot of wasted space before.",
+      "tags": [
+        "meta",
+        "ui",
+        "updates"
+      ],
+      "emojis": [
+        "🗓",
+        "📱"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 864,
       "date": "2026-12-23T02:35:38.620Z",
       "body": "Played some Vanilla Progression Minecraft (very poorly) this afternoon, but finally got a bucket and made a little bit of Iron Age progress. Low point was definitely having a creeper blow up my farm shed and losing three double chests worth of storage inside it.",
