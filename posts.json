@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 866,
+      "date": "2026-12-23T05:01:49.537Z",
+      "body": "The microblog ui tweaks are a big improvement on my iPhone and on my iMac, but I would still prefer a bigger default text box that could fit seven lines rather than four. Going to see if that’s doable now.",
+      "tags": [
+        "meta",
+        "ui",
+        "mood"
+      ],
+      "emojis": [
+        "⚙️",
+        "🤔"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 865,
       "date": "2026-12-23T03:18:51.805Z",
       "body": "Just committed some significant ui tweaks for the `admin.html` page. Excited to check them out because there was a lot of wasted space before.",
