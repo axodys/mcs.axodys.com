@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 873,
+      "date": "2026-12-23T20:22:35.827Z",
+      "body": "I personally enjoy the holiday whimsy of having snowfall in the background of the Claude app and I particularly like that there's even a little snow accumulation on top of the text field. Somebody should make a Bonbon theme that replicates this.",
+      "tags": [
+        "holiday",
+        "ai",
+        "mood"
+      ],
+      "emojis": [
+        "❄️",
+        "🤖"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 872,
       "date": "2026-12-23T17:52:35.697Z",
       "body": "Still working on the mobile posts layout until I'm satisfied. Getting very close and the overall functionality is a huge improvement from where it was at before I started.",
