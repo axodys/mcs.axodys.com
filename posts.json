@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 872,
+      "date": "2026-12-23T17:52:35.697Z",
+      "body": "Still working on the mobile posts layout until I'm satisfied. Getting very close and the overall functionality is a huge improvement from where it was at before I started.",
+      "tags": [
+        "meta",
+        "ui",
+        "tasks"
+      ],
+      "emojis": [
+        "🗓",
+        "⚙️"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 871,
       "date": "2026-12-23T17:21:42.037Z",
       "body": "Just saw Clint Eastwood passed at age 96. Impressive longevity both professionally and personally, and I did like him in some movies over the years, but I've been pretty sour on him since the Obama chair thing. That's his legacy to me.",
