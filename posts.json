@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 867,
+      "date": "2026-12-23T05:25:30.309Z",
+      "body": "Loving the mobile ui tweaks I was able to have Claude implement. I’ve now got seven lines of text to work with before I need to scroll and life is good. The mobile app reload button hidden in settings also works now so no more waiting for the cached app files to catch up.",
+      "tags": [
+        "meta",
+        "ui",
+        "mood"
+      ],
+      "emojis": [
+        "🗓",
+        "😍"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 866,
       "date": "2026-12-23T05:01:49.537Z",
       "body": "The microblog ui tweaks are a big improvement on my iPhone and on my iMac, but I would still prefer a bigger default text box that could fit seven lines rather than four. Going to see if that’s doable now.",
