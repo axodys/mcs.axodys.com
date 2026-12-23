@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 870,
+      "date": "2026-12-23T15:04:47.235Z",
+      "body": "Wow! In the teens this morning with no expectation of getting over freezing today. At least it’s supposed to warmup in the next couple of days as precipitation arrives. Seems like we’re on track for a White Christmas in Spokane after all.",
+      "tags": [
+        "weather",
+        "mood"
+      ],
+      "emojis": [
+        "🥶",
+        "🤔"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 869,
       "date": "2026-12-23T06:08:53.073Z",
       "body": "Last ui update for the night I think.",
