@@ -616,6 +616,14 @@
         </div>
       </div>
 
+      <p class="section-title">app version</p>
+      <div class="config-card">
+        <p style="font-family:var(--mono);font-size:0.75rem;color:var(--muted);line-height:1.6;">
+          Get the latest version of this page. Saved settings and pending changes are kept.
+        </p>
+        <button class="btn-ghost" id="reload-app-btn" onclick="reloadApp()">reload app</button>
+      </div>
+
       <p class="section-title">danger zone</p>
       <div class="config-card">
         <button class="btn-danger" onclick="clearAllData()">clear all local data</button>
@@ -1402,6 +1410,30 @@ function clearAllData() {
   AdminModule.clearAllLocalData();
   toast('all local data cleared');
   setTimeout(() => location.reload(), 1200);
+}
+
+// ─── Reload ───────────────────────────────────────────────────────────────────
+// A Home Screen app has no reload button, and a plain reload can reuse cached
+// files, so fetch fresh copies into the cache first.
+async function reloadApp() {
+  if (document.getElementById('post-body').value.trim() &&
+      !confirm('Reload and lose the post you are writing?')) return;
+  const btn = document.getElementById('reload-app-btn');
+  btn.disabled = true;
+  btn.textContent = 'reloading…';
+  try {
+    const files = [location.href, ...[...document.scripts].map(s => s.src).filter(Boolean), 'emoji_data.json'];
+    await Promise.all(files.map(async url => {
+      const res = await fetch(url, { cache: 'reload' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await res.blob(); // the copy is cached once the body has been read
+    }));
+    location.reload();
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = 'reload app';
+    toast(`could not reload: ${e.message}`);
+  }
 }
 
 // ─── Toast ────────────────────────────────────────────────────────────────────
