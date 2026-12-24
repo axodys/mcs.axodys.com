@@ -481,6 +481,7 @@
           <div class="compose-actions" id="compose-actions">
             <div class="compose-tools">
               <button class="btn-ghost btn-square" onclick="togglePanel('image-panel')">📷</button>
+              <button class="btn-ghost btn-square" id="weather-btn" onclick="insertWeather()" title="Add current weather" aria-label="Add current weather">🌡️</button>
               <button class="btn-ghost" onclick="togglePanel('tag-panel')"># tag</button>
               <div class="emoji-btn-wrap">
                 <input type="text" id="emoji-1" class="emoji-input" placeholder="😊" maxlength="2" title="Emoji 1" readonly onfocus="openPicker(1)" autocomplete="off">
@@ -590,6 +591,14 @@
         <div class="field-group">
           <span class="field-label">blog timezone</span>
           <select id="cfg-timezone" style="width:100%;padding:0.65rem 0.85rem;border:1px solid var(--border);border-radius:4px;font-family:var(--mono);font-size:0.8rem;background:var(--surface);color:var(--text);outline:none;-webkit-appearance:none;"></select>
+        </div>
+        <div class="field-group">
+          <span class="field-label">weather temperature unit</span>
+          <select id="cfg-temp-unit" style="width:100%;padding:0.65rem 0.85rem;border:1px solid var(--border);border-radius:4px;font-family:var(--mono);font-size:0.8rem;background:var(--surface);color:var(--text);outline:none;-webkit-appearance:none;">
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="C">Celsius (°C)</option>
+          </select>
+          <span class="field-label">weather by <a href="https://open-meteo.com" style="color:inherit;">Open-Meteo</a> (air quality from CAMS), place names © <a href="https://www.openstreetmap.org/copyright" style="color:inherit;">OpenStreetMap</a> contributors, ZIP towns by <a href="https://zippopotam.us" style="color:inherit;">Zippopotam.us</a></span>
         </div>
         <button class="btn-primary" onclick="saveConfig()">save settings</button>
       </div>
@@ -881,6 +890,7 @@ function lowercaseTags(e) {
   document.getElementById('post-tags').addEventListener(type, lowercaseTags));
 
 function resetCompose() {
+  composeSession++;
   document.getElementById('post-body').value        = '';
   document.getElementById('post-tags').value        = '';
   document.getElementById('image-caption').value    = '';
@@ -902,6 +912,56 @@ function resetCompose() {
   document.getElementById('publish-btn').onclick = publishPost;
   document.getElementById('cancel-btn').style.display = 'none';
   document.getElementById('compose-actions').classList.remove('editing');
+}
+
+// ─── Weather ──────────────────────────────────────────────────────────────────
+// Bumped by resetCompose so a slow lookup can't land in a different post
+let composeSession = 0;
+
+function getPosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) { reject(new Error('location is not available')); return; }
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve(pos.coords),
+      err => reject(new Error(err.code === 1 ? 'location permission denied' : 'could not get your location')),
+      { timeout: 10000, maximumAge: 600000 }
+    );
+  });
+}
+
+async function insertWeather() {
+  const btn = document.getElementById('weather-btn');
+  const session = composeSession;
+  btn.disabled = true;
+  btn.textContent = '…';
+  try {
+    const { latitude, longitude } = await getPosition();
+    const [weather, place] = await Promise.all([
+      AdminModule.fetchWeather(latitude, longitude, config.temperatureUnit),
+      AdminModule.fetchPlaceName(latitude, longitude),
+    ]);
+    if (session !== composeSession) return;
+    const input = document.getElementById('post-body');
+    const before = input.value;
+    const after = AdminModule.addWeatherLine(before, AdminModule.formatWeatherLine(weather, place));
+    // Keep the cursor where it was in the writing
+    const shift = after.length - before.length;
+    const start = Math.max(0, input.selectionStart + shift);
+    const end = Math.max(0, input.selectionEnd + shift);
+    input.value = after;
+    input.setSelectionRange(start, end);
+    updateCharCount();
+    document.getElementById('emoji-1').value = AdminModule.weatherEmoji(weather);
+    const tags = document.getElementById('post-tags');
+    tags.value = AdminModule.addWeatherTags(tags.value);
+    document.getElementById('tag-panel').classList.add('open');
+    if (document.getElementById('ctab-preview').classList.contains('active')) switchComposeTabs('preview');
+  } catch (e) {
+    toast(`could not add weather: ${e.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🌡️';
+  }
 }
 
 // ─── Publish ──────────────────────────────────────────────────────────────────
@@ -1294,6 +1354,7 @@ function fillConfigFields() {
   const cl = AdminModule.getCloudinaryConfig();
   document.getElementById('cfg-cloudinary-name').value   = cl.cloudName    || '';
   document.getElementById('cfg-cloudinary-preset').value = cl.uploadPreset || '';
+  document.getElementById('cfg-temp-unit').value = config.temperatureUnit || 'F';
   populateTimezoneSelect();
 }
 
@@ -1328,6 +1389,7 @@ async function saveConfig() {
   const feedLimit = parseInt(document.getElementById('cfg-feed-limit').value, 10);
   config.feedLimit = feedLimit > 0 ? feedLimit : undefined;
   config.timezone = document.getElementById('cfg-timezone').value;
+  config.temperatureUnit = document.getElementById('cfg-temp-unit').value;
   AdminModule.saveState(posts, config);
 
   const gh = AdminModule.getGHConfig();
@@ -1335,9 +1397,9 @@ async function saveConfig() {
     const btn = document.querySelector('[onclick="saveConfig()"]');
     if (btn) btn.disabled = true;
     try {
-      const { title, tagline, author, timezone, siteUrl, feedLimit, recentLimit } = config;
+      const { title, tagline, author, timezone, siteUrl, feedLimit, recentLimit, temperatureUnit } = config;
       const safeConfig = Object.fromEntries(
-        Object.entries({ title, tagline, author, timezone, siteUrl, feedLimit, recentLimit })
+        Object.entries({ title, tagline, author, timezone, siteUrl, feedLimit, recentLimit, temperatureUnit })
           .filter(([, v]) => v !== undefined)
       );
       await AdminModule.commitFileToGitHub('config.json', JSON.stringify(safeConfig, null, 2), gh);

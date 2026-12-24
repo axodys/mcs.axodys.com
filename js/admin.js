@@ -25,7 +25,7 @@
 
   // ─── State helpers ────────────────────────────────────────────────────────────
   const DEFAULT_CONFIG = {
-    title: 'Journal', tagline: '', author: '', timezone: '',
+    title: 'Journal', tagline: '', author: '', timezone: '', temperatureUnit: 'F',
   };
 
   function loadState(storage) {
@@ -397,6 +397,141 @@
     // 204 No Content on success
   }
 
+  // ─── Weather ─────────────────────────────────────────────────────────────────
+  // Current conditions from Open-Meteo, which is free and needs no API key.
+  // WMO weather code → [emoji, description]
+  const WEATHER_CODES = {
+    0: ['☀️', 'Clear'],               1: ['🌤️', 'Mostly clear'],
+    2: ['⛅', 'Partly cloudy'],        3: ['☁️', 'Overcast'],
+    45: ['🌫️', 'Fog'],                48: ['🌫️', 'Freezing fog'],
+    51: ['🌦️', 'Light drizzle'],      53: ['🌦️', 'Drizzle'],
+    55: ['🌧️', 'Heavy drizzle'],      56: ['🌧️', 'Freezing drizzle'],
+    57: ['🌧️', 'Freezing drizzle'],   61: ['🌧️', 'Light rain'],
+    63: ['🌧️', 'Rain'],               65: ['🌧️', 'Heavy rain'],
+    66: ['🌧️', 'Freezing rain'],      67: ['🌧️', 'Freezing rain'],
+    71: ['🌨️', 'Light snow'],         73: ['🌨️', 'Snow'],
+    75: ['❄️', 'Heavy snow'],          77: ['🌨️', 'Snow grains'],
+    80: ['🌦️', 'Light showers'],      81: ['🌧️', 'Showers'],
+    82: ['🌧️', 'Heavy showers'],      85: ['🌨️', 'Snow showers'],
+    86: ['❄️', 'Heavy snow showers'],  95: ['⛈️', 'Thunderstorm'],
+    96: ['⛈️', 'Thunderstorm with hail'],
+    99: ['⛈️', 'Thunderstorm with hail'],
+  };
+
+  // A line this module wrote: italic, ending in a temperature
+  const WEATHER_LINE = /^\*[^*\n]*, -?\d+°[CF](?: \(feels like -?\d+°[CF]\))?(?:, wind \d+ (?:mph|km\/h))?(?:, AQI \d+)?\*[ \t]*(\n+|$)/;
+
+  // US air quality index, or null if it can't be had
+  async function fetchAirQuality(location, fetchFn) {
+    try {
+      const signal = typeof AbortSignal !== 'undefined' && AbortSignal.timeout
+        ? AbortSignal.timeout(5000) : undefined;
+      const res = await fetchFn(
+        `https://air-quality-api.open-meteo.com/v1/air-quality?${location}&current=us_aqi`, { signal });
+      if (!res.ok) return null;
+      const { current } = await res.json();
+      return current.us_aqi ?? null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function fetchWeather(latitude, longitude, unit, fetchFn) {
+    const fn = fetchFn || fetch;
+    const celsius = unit === 'C';
+    // Two decimals (about 1 km) is plenty for weather and avoids sending an exact location
+    const location = `latitude=${latitude.toFixed(2)}&longitude=${longitude.toFixed(2)}`;
+    const url = `https://api.open-meteo.com/v1/forecast?${location}` +
+      '&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code,is_day' +
+      `&temperature_unit=${celsius ? 'celsius' : 'fahrenheit'}` +
+      `&wind_speed_unit=${celsius ? 'kmh' : 'mph'}`;
+    const [res, aqi] = await Promise.all([fn(url), fetchAirQuality(location, fn)]);
+    if (!res.ok) throw new Error(`weather service error ${res.status}`);
+    const { current } = await res.json();
+    return {
+      temperature: current.temperature_2m,
+      feelsLike:   current.apparent_temperature,
+      wind:        current.wind_speed_10m,
+      aqi,
+      code:        current.weather_code,
+      isDay:       current.is_day !== 0,
+      unit:        celsius ? 'C' : 'F',
+    };
+  }
+
+  // Town or city for the location. In the US this is the ZIP code's postal town,
+  // which matches mailing addresses even outside city limits (OpenStreetMap alone
+  // often only knows the county there). The line works without a place name, so
+  // any failure just returns what we have, or ''.
+  async function fetchPlaceName(latitude, longitude, fetchFn) {
+    const fn = fetchFn || fetch;
+    const getJson = async url => {
+      const signal = typeof AbortSignal !== 'undefined' && AbortSignal.timeout
+        ? AbortSignal.timeout(5000) : undefined;
+      const res = await fn(url, { signal });
+      return res.ok ? res.json() : null;
+    };
+    const clean = name => (name || '').replace(/\*/g, '');
+    const withState = (name, state) => clean(name && state ? `${name}, ${state}` : name);
+
+    let a;
+    try {
+      const data = await getJson('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=en' +
+        `&lat=${latitude.toFixed(2)}&lon=${longitude.toFixed(2)}`);
+      a = (data && data.address) || {};
+    } catch (_) {
+      return '';
+    }
+
+    const zip = a.country_code === 'us' && /^\d{5}/.exec(a.postcode || '');
+    if (zip) {
+      try {
+        const data = await getJson(`https://api.zippopotam.us/us/${zip[0]}`);
+        const place = data && data.places && data.places[0];
+        if (place && place['place name']) return withState(place['place name'], place['state abbreviation']);
+      } catch (_) { /* fall back to OpenStreetMap's name */ }
+    }
+    const name = a.city || a.town || a.village || a.hamlet || a.municipality || a.county;
+    // OpenStreetMap gives US states as e.g. "US-WA"
+    const state = a.country_code === 'us' && (a['ISO3166-2-lvl4'] || '').split('-')[1];
+    return withState(name, state);
+  }
+
+  function weatherEmoji(weather) {
+    if (!weather.isDay && weather.code <= 1) return '🌙';
+    return (WEATHER_CODES[weather.code] || ['🌡️'])[0];
+  }
+
+  // Extra readings are only mentioned when they are notable
+  function formatWeatherLine(weather, place) {
+    const label = (WEATHER_CODES[weather.code] || [, 'Current conditions'])[1];
+    const unit = weather.unit || 'F';
+    const celsius = unit === 'C';
+    const temperature = Math.round(weather.temperature);
+    const where = place ? `${place}: ` : '';
+    let text = `${where}${label}, ${temperature}°${unit}`;
+
+    if (weather.feelsLike != null) {
+      const feelsLike = Math.round(weather.feelsLike);
+      if (Math.abs(feelsLike - temperature) >= (celsius ? 3 : 5)) text += ` (feels like ${feelsLike}°${unit})`;
+    }
+    const wind = Math.round(weather.wind || 0);
+    if (wind >= (celsius ? 24 : 15)) text += `, wind ${wind} ${celsius ? 'km/h' : 'mph'}`;
+    if (weather.aqi > 50) text += `, AQI ${Math.round(weather.aqi)}`;
+    return `*${text}*`;
+  }
+
+  // Put the line at the top of the post, replacing an earlier weather line
+  function addWeatherLine(body, line) {
+    // Two trailing spaces make a markdown line break
+    return `${line}  \n${(body || '').replace(WEATHER_LINE, '')}`;
+  }
+
+  // Put "weather, mood" first, keeping any other tags already typed
+  function addWeatherTags(raw) {
+    return [...new Set(['weather', 'mood', ...parseTags(raw)])].join(', ');
+  }
+
   // ─── Export helpers ───────────────────────────────────────────────────────────
   // Returns a data-URL blob string — callers create the <a> and click it.
   function buildDownloadHref(text, type) {
@@ -436,6 +571,13 @@
     publishPending,
     renderPostItem,
     renderPostsList,
+    // weather
+    fetchWeather,
+    fetchPlaceName,
+    weatherEmoji,
+    formatWeatherLine,
+    addWeatherTags,
+    addWeatherLine,
     // UI helpers
     buildTimezoneOptions,
     buildDownloadHref,

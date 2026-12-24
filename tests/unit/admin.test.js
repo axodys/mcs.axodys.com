@@ -505,3 +505,119 @@ describe('publishPending', () => {
     expect(fetchFn).toHaveBeenCalledTimes(1);
   });
 });
+
+// ─── Weather ──────────────────────────────────────────────────────────────────
+describe('weather', () => {
+  const { fetchWeather, weatherEmoji, formatWeatherLine, addWeatherLine, addWeatherTags } = AdminModule;
+
+  test('fetchWeather sends a rounded location and returns current conditions', async () => {
+    const fetchFn = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ current: { temperature_2m: 17.6, weather_code: 73, is_day: 1 } }),
+    });
+    await expect(fetchWeather(47.658812, -117.426047, 'F', fetchFn))
+      .resolves.toMatchObject({ temperature: 17.6, code: 73, isDay: true, unit: 'F', aqi: null });
+    expect(fetchFn.mock.calls[0][0]).toContain('latitude=47.66&longitude=-117.43');
+  });
+
+  test('fetchWeather throws on a failed request', async () => {
+    const fetchFn = jest.fn().mockResolvedValue({ ok: false, status: 503 });
+    await expect(fetchWeather(0, 0, 'F', fetchFn)).rejects.toThrow('503');
+  });
+
+  test('formatWeatherLine builds an italic markdown line', () => {
+    expect(formatWeatherLine({ code: 73, temperature: 17.6, isDay: true })).toBe('*Snow, 18°F*');
+    expect(formatWeatherLine({ code: 42, temperature: -3.2, isDay: true })).toBe('*Current conditions, -3°F*');
+  });
+
+  test('fetchWeather and formatWeatherLine support Celsius', async () => {
+    const fetchFn = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ current: { temperature_2m: -8.2, weather_code: 73, is_day: 1 } }),
+    });
+    const weather = await fetchWeather(0, 0, 'C', fetchFn);
+    expect(fetchFn.mock.calls[0][0]).toContain('temperature_unit=celsius');
+    expect(formatWeatherLine(weather, 'Oslo')).toBe('*Oslo: Snow, -8°C*');
+    expect(addWeatherLine('*Oslo: Snow, -8°C*  \nHello', '*Clear, 1°C*')).toBe('*Clear, 1°C*  \nHello');
+  });
+
+  test('fetchPlaceName returns the town from a rounded location', async () => {
+    const fetchFn = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ address: { town: 'Cheney' } }) });
+    await expect(AdminModule.fetchPlaceName(47.487412, -117.575762, fetchFn)).resolves.toBe('Cheney');
+    expect(fetchFn.mock.calls[0][0]).toContain('lat=47.49&lon=-117.58');
+  });
+
+  test('fetchPlaceName prefers the US postal town', async () => {
+    const osm = { address: { county: 'Spokane County', postcode: '99021', country_code: 'us' } };
+    const fetchFn = jest.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => osm })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ places: [{ 'place name': 'Mead', 'state abbreviation': 'WA' }] }) });
+    await expect(AdminModule.fetchPlaceName(47.8, -117.28, fetchFn)).resolves.toBe('Mead, WA');
+    expect(fetchFn.mock.calls[1][0]).toBe('https://api.zippopotam.us/us/99021');
+  });
+
+  test('fetchPlaceName falls back to OpenStreetMap when the ZIP lookup fails', async () => {
+    const osm = { address: { village: 'Mead', postcode: '99021', country_code: 'us', 'ISO3166-2-lvl4': 'US-WA' } };
+    const fetchFn = jest.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => osm })
+      .mockRejectedValueOnce(new Error('offline'));
+    await expect(AdminModule.fetchPlaceName(47.77, -117.35, fetchFn)).resolves.toBe('Mead, WA');
+  });
+
+  test('fetchPlaceName returns an empty string when the lookup fails', async () => {
+    await expect(AdminModule.fetchPlaceName(0, 0, jest.fn().mockRejectedValue(new Error('offline')))).resolves.toBe('');
+    await expect(AdminModule.fetchPlaceName(0, 0, jest.fn().mockResolvedValue({ ok: false }))).resolves.toBe('');
+  });
+
+  test('fetchWeather includes air quality, and works without it', async () => {
+    const reply = current => ({ ok: true, json: async () => ({ current }) });
+    const fetchFn = jest.fn(async url => reply(url.includes('air-quality')
+      ? { us_aqi: 120 } : { temperature_2m: 80, apparent_temperature: 79, wind_speed_10m: 3 }));
+    await expect(fetchWeather(0, 0, 'F', fetchFn)).resolves.toMatchObject({ aqi: 120, feelsLike: 79, wind: 3 });
+
+    const offline = jest.fn(async url => {
+      if (url.includes('air-quality')) throw new Error('offline');
+      return reply({ temperature_2m: 80 });
+    });
+    await expect(fetchWeather(0, 0, 'F', offline)).resolves.toMatchObject({ temperature: 80, aqi: null });
+  });
+
+  test('formatWeatherLine adds readings only when notable', () => {
+    const base = { code: 0, temperature: 30, isDay: true, unit: 'F' };
+    expect(formatWeatherLine({ ...base, feelsLike: 26, wind: 14, aqi: 50 })).toBe('*Clear, 30°F*');
+    expect(formatWeatherLine({ ...base, feelsLike: 25, wind: 15, aqi: 51 }))
+      .toBe('*Clear, 30°F (feels like 25°F), wind 15 mph, AQI 51*');
+    expect(formatWeatherLine({ ...base, temperature: -5, unit: 'C', feelsLike: -8, wind: 24 }))
+      .toBe('*Clear, -5°C (feels like -8°C), wind 24 km/h*');
+  });
+
+  test('addWeatherLine replaces a line with extra readings, but not other temperature remarks', () => {
+    const old = '*Mead, WA: Snow, 30°F (feels like 24°F), wind 18 mph, AQI 62*  \nHello';
+    expect(addWeatherLine(old, '*Clear, 1°F*')).toBe('*Clear, 1°F*  \nHello');
+    expect(addWeatherLine('*It hit 90°F yesterday*', '*Clear, 1°F*')).toBe('*Clear, 1°F*  \n*It hit 90°F yesterday*');
+  });
+
+  test('weatherEmoji matches the conditions', () => {
+    expect(weatherEmoji({ code: 73, isDay: true })).toBe('🌨️');
+    expect(weatherEmoji({ code: 0, isDay: false })).toBe('🌙');
+    expect(weatherEmoji({ code: 42, isDay: true })).toBe('🌡️');
+  });
+
+  test('addWeatherLine puts the line above the existing text with a line break', () => {
+    expect(addWeatherLine('Hello', '*Clear, 70°F*')).toBe('*Clear, 70°F*  \nHello');
+    expect(addWeatherLine('', '*Clear, 70°F*')).toBe('*Clear, 70°F*  \n');
+  });
+
+  test('addWeatherLine replaces an earlier weather line', () => {
+    expect(addWeatherLine('*Overcast, -2°F*  \nHello', '*Clear, 1°F*')).toBe('*Clear, 1°F*  \nHello');
+  });
+
+  test('addWeatherLine leaves other italic openings alone', () => {
+    expect(addWeatherLine('*Wow!*\nHello', '*Clear, 70°F*')).toBe('*Clear, 70°F*  \n*Wow!*\nHello');
+  });
+
+  test('addWeatherTags adds weather and mood without dropping or repeating tags', () => {
+    expect(addWeatherTags('')).toBe('weather, mood');
+    expect(addWeatherTags('spokane, weather')).toBe('weather, mood, spokane');
+  });
+});
