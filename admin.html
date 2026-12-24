@@ -909,6 +909,14 @@ async function publishPost() {
   const body = document.getElementById('post-body').value.trim();
   if (!body) { toast('write something first'); return; }
 
+  // A caption with no image usually means the chosen file was lost, e.g. to a page reload
+  const caption = document.getElementById('image-caption').value.trim();
+  if (caption && !currentImageFile && !currentImageData) {
+    document.getElementById('image-panel').classList.add('open');
+    showPublishStatus('error', '✗ there is a caption but no image — attach the image or clear the caption');
+    return;
+  }
+
   const btn = document.getElementById('publish-btn');
   btn.disabled = true;
 
@@ -927,7 +935,7 @@ async function publishPost() {
   const fields = {
     body,
     tagsRaw:       document.getElementById('post-tags').value,
-    caption:       document.getElementById('image-caption').value.trim(),
+    caption,
     emoji1:        document.getElementById('emoji-1').value.trim(),
     emoji2:        document.getElementById('emoji-2').value.trim(),
     imageUrl,
@@ -1261,7 +1269,10 @@ function editPost(id) {
     document.getElementById('image-panel').classList.add('open');
     document.getElementById('upload-area').classList.add('has-image');
     document.getElementById('upload-area').textContent = 'image loaded';
-    if (post.imageCaption) document.getElementById('image-caption').value = post.imageCaption;
+  }
+  if (post.imageCaption) {
+    document.getElementById('image-caption').value = post.imageCaption;
+    document.getElementById('image-panel').classList.add('open');
   }
   if (post.tags?.length) document.getElementById('tag-panel').classList.add('open');
 
