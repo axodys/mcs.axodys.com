@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 876,
+      "date": "2026-12-24T17:21:45.666Z",
+      "body": "Just added weather lookup post functionality and should be able to test it momentarily. I've got a lot more ideas for things in this vein as well!",
+      "tags": [
+        "meta",
+        "features"
+      ],
+      "emojis": [
+        "🗓",
+        "⚙️"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 875,
       "date": "2026-12-24T16:23:54.524Z",
       "body": "Triggered a bunch of macOS point release updates for work this morning now that the final grades submission deadline has passed. Very curious to see how quickly they roll out over the Christmas Holiday and weekend.",
