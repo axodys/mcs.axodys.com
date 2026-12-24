@@ -1502,7 +1502,10 @@ async function reloadApp() {
   btn.disabled = true;
   btn.textContent = 'reloading…';
   try {
-    const files = [location.href, ...[...document.scripts].map(s => s.src).filter(Boolean), 'emoji_data.json'];
+    // Only the site's own files: browser extensions can add scripts that can't be fetched
+    const scripts = [...document.scripts].map(s => s.src)
+      .filter(src => src.startsWith(location.origin + '/'));
+    const files = [location.href, ...scripts, 'emoji_data.json'];
     await Promise.all(files.map(async url => {
       const res = await fetch(url, { cache: 'reload' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
