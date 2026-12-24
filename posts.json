@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 878,
+      "date": "2026-12-24T21:04:15.449Z",
+      "body": "*Mead, WA: Light drizzle, 34°F (feels like 28°F)*  \nI had to run to the pharmacy a little bit earlier and the unplowed roads were absolutely treacherous as the snow shifted to rain. Really disappointed in the lack of highway and arterial plowing so far today.",
+      "tags": [
+        "weather",
+        "mood"
+      ],
+      "emojis": [
+        "🌦️",
+        "😠"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 877,
       "date": "2026-12-24T17:34:19.407Z",
       "body": "*Mead, WA: Snow, 31°F (feels like 25°F)*  \nWhite Christmas is go! Kids are excited and a fitting kind of day to debut the new post weather lookup functionality I added to Microcosm this morning.",
