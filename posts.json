@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 877,
+      "date": "2026-12-24T17:34:19.407Z",
+      "body": "*Mead, WA: Snow, 31°F (feels like 25°F)*  \nWhite Christmas is go! Kids are excited and a fitting kind of day to debut the new post weather lookup functionality I added to Microcosm this morning.",
+      "tags": [
+        "weather",
+        "meta",
+        "mood"
+      ],
+      "emojis": [
+        "🌨️",
+        "🎄"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 876,
       "date": "2026-12-24T17:21:45.666Z",
       "body": "Just added weather lookup post functionality and should be able to test it momentarily. I've got a lot more ideas for things in this vein as well!",
