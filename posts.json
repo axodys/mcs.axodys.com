@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "id": 882,
+      "date": "2026-12-25T19:37:43.731Z",
+      "body": "*Colbert, WA: Overcast, 37°F (feels like 32°F)*  \nChristmas Day brunch with the in-laws coming up after a slippery drive down the hill from church.",
+      "tags": [
+        "weather",
+        "holiday",
+        "events"
+      ],
+      "emojis": [
+        "☁️",
+        "🥓"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 881,
       "date": "2026-12-25T14:24:12.882Z",
       "body": "Time to get up and make some Christmas Morning coffee. Feels like a Saturday, but glad it isn’t.",
