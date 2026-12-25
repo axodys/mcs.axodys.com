@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 881,
+      "date": "2026-12-25T14:24:12.882Z",
+      "body": "Time to get up and make some Christmas Morning coffee. Feels like a Saturday, but glad it isn’t.",
+      "tags": [
+        "holiday",
+        "mood"
+      ],
+      "emojis": [
+        "🎅🏻",
+        "☕"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 880,
       "date": "2026-12-25T14:01:52.560Z",
       "body": "*Mead, WA: Overcast, 33°F (feels like 28°F)*  \nI’ve been listening to the steady drip of melting snow all night so not surprised that we’re just above freezing. First day in a week that I haven’t slept in.",
