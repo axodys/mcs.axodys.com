@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 880,
+      "date": "2026-12-25T14:01:52.560Z",
+      "body": "*Mead, WA: Overcast, 33°F (feels like 28°F)*  \nI’ve been listening to the steady drip of melting snow all night so not surprised that we’re just above freezing. First day in a week that I haven’t slept in.",
+      "tags": [
+        "weather",
+        "mood"
+      ],
+      "emojis": [
+        "☁️",
+        "🤔"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 879,
       "date": "2026-12-25T03:46:42.254Z",
       "body": "Really fun Christmas Eve chowder and cheese feed with a bunch of extended family this afternoon. Mary's been doing these for a while now, but this was the best one yet in terms of attendance and execution. Clam chowder, spicy salmon chowder, and tomato soup (for the seafood averse) were all on the menu plus rolls and a ton of different cheeses and crackers.",
