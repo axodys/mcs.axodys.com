@@ -2,8 +2,8 @@
   "posts": [
     {
       "id": 906,
-      "date": "2026-12-30T18:07:10.310Z",
-      "body": "Turns out I deactivated and replaced my credit card yesterday unnecesarily, all the surprising Amazon charges were legitimate ones from Mary that had just posted later than expected.",
+      "date": "2026-12-30T18:07:00.000Z",
+      "body": "Turns out I deactivated and replaced my credit card yesterday unnecessarily; all the surprising Amazon charges were legitimate ones from Mary that had just posted later than expected and she was too busy to cross reference her order history until today.",
       "tags": [
         "money",
         "mood"
@@ -104,7 +104,10 @@
       "id": 899,
       "date": "2026-12-29T18:38:44.623Z",
       "body": "Nothing like discovering you've had a compromised credit card being used on an Amazon Marketplace spree for most of December and possibly earlier.",
-      "tags": [],
+      "tags": [
+        "money",
+        "mood"
+      ],
       "emojis": [
         "💰",
         "😐"
