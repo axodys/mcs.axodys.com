@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 906,
+      "date": "2026-12-30T18:07:10.310Z",
+      "body": "Turns out I deactivated and replaced my credit card yesterday unnecesarily, all the surprising Amazon charges were legitimate ones from Mary that had just posted later than expected.",
+      "tags": [
+        "money",
+        "mood"
+      ],
+      "emojis": [
+        "💰",
+        "🙄"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 905,
       "date": "2026-12-30T17:59:51.911Z",
       "body": "*Mead, WA: Light drizzle, 37°F (feels like 32°F)*  \nWalking one of our dogs on the ice-covered gravel road next to our house was pretty slippery this morning thanks to the rain. Hopefully it will completely melt through by the end of today.",
