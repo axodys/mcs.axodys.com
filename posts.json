@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "id": 909,
+      "date": "2027-01-01T20:02:35.254Z",
+      "body": "*Mead, WA: Clear, 41°F (feels like 36°F)*  \nNice crisp and sunny New Year's Day today. I think we're supposed to get a little more snow and rain tomorrow, so I'm going to appreciate this one and take the dogs for a walk.",
+      "tags": [
+        "weather",
+        "mood"
+      ],
+      "emojis": [
+        "☀️",
+        "😊"
+      ],
+      "image": null,
+      "imageCaption": null
+    },
+    {
       "id": 908,
       "date": "2027-01-01T05:23:55.509Z",
       "body": "Had a fun early New Year's Eve visit to Diamond Lake to see our friends Luke and Lori's newly finished lake place. It's a great spot for entertaining family and friends, and really cool that they were able to make living there year round a reality. We even got down to the beach for some winter bonfire time before we headed back home!",
